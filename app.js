@@ -35,7 +35,7 @@ const PACKS = [
   {
     id: "id-pos-analytics",
     title: "ID-POS 分析デモ",
-    industry: "小売", fn: "購買データ分析", icon: "retail", thumb: "pareto", outcomes: ["analyze"],
+    industry: "小売", fn: "購買データ分析", icon: "retail", thumb: "pareto", tryHref: "try/", outcomes: ["analyze"],
     summary: "ID-POS データを、ABC分析・トレンド・バスケット・ブランド分析・AI アナリストで横断的に分析します。大規模な購買データを、店舗・商品・会員の条件で絞り込みながら検証できます。",
     tags: ["Snowflake App Runtime", "Semantic Views", "Cortex Analyst", "Cortex Agents", "Dynamic Tables"],
     author: "Hiroki Watari",
@@ -73,7 +73,7 @@ function render() {
   $("empty").hidden = list.length > 0;
   $("grid").innerHTML = list.map(p => `
     <article class="card" id="${p.id}">
-      <div class="thumb">${THUMBS[p.thumb]}<div class="ind">${ICONS[p.icon]}${esc(p.industry)}</div><div class="badge">サンプル</div></div>
+      ${p.tryHref ? `<a class="thumb" href="${p.tryHref}" aria-label="${esc(p.title)} を試す">${THUMBS[p.thumb]}<div class="ind">${ICONS[p.icon]}${esc(p.industry)}</div><div class="badge">▶ Try it!</div></a>` : `<div class="thumb">${THUMBS[p.thumb]}<div class="ind">${ICONS[p.icon]}${esc(p.industry)}</div></div>`}
       <div class="body">
         <div class="pills"><span>${esc(p.industry)}</span><span>${esc(p.fn)}</span></div>
         <h3>${esc(p.title)}</h3>
