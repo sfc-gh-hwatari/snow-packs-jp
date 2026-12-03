@@ -33,8 +33,8 @@ const THUMBS = {
 
 const PACKS = [
   {
-    id: "datacompass-pro",
-    title: "DataCompass Pro",
+    id: "id-pos-analytics",
+    title: "ID-POS 分析デモ",
     industry: "小売", fn: "購買データ分析", icon: "retail", thumb: "pareto", outcomes: ["analyze"],
     summary: "ID-POS データを、ABC分析・トレンド・バスケット・ブランド分析・AI アナリストで横断的に分析します。大規模な購買データを、店舗・商品・会員の条件で絞り込みながら検証できます。",
     tags: ["Snowflake App Runtime", "Semantic Views", "Cortex Analyst", "Cortex Agents", "Dynamic Tables"],
