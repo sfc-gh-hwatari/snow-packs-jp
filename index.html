@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snow Packs Japan | 業界のアイデアを、動くサンプルで</title>
+<meta name="description" content="日本のお客様の業務に近い題材で、Snowflake の活用イメージを動くサンプルで確認できるデモ集。">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="wordmark" href="#top"><span class="mark"></span>Snow Packs<small>JAPAN</small></a>
+    <nav><a href="#experience">体験の流れ</a><a href="#catalog">カタログ</a><a href="#notes">注意事項</a></nav>
+  </header>
+
+  <div class="hero" id="top">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>SNOWFLAKE で、できることを体験する</div>
+      <h1>Snow Packs<span>.</span></h1>
+      <p class="subtitle">Japan Edition</p>
+      <p class="tagline">業界のアイデアを、<em>自社の最初の一歩に。</em></p>
+      <p class="desc">日本のお客様の業務に近い題材を、動くサンプルで体験できます。課題の見つけ方から、AI による分析・活用の進め方まで。自社に合うアイデアを見つけてください。</p>
+      <a class="button" href="#catalog">パックを探す <span>↓</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 480 400" fill="none">
+        <defs>
+          <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="currentColor" opacity=".25"/></pattern>
+          <radialGradient id="fade"><stop offset=".35" stop-color="#fff"/><stop offset=".75" stop-color="#000"/></radialGradient>
+          <mask id="m"><rect width="480" height="400" fill="url(#fade)"/></mask>
+        </defs>
+        <g style="color:#7fa5b8" mask="url(#m)"><rect width="480" height="400" fill="url(#dots)"/></g>
+        <circle cx="240" cy="200" r="165" stroke="#9fc3d4" stroke-opacity=".6"/>
+        <circle cx="240" cy="200" r="195" stroke="#9fc3d4" stroke-opacity=".45" stroke-dasharray="4 6"/>
+        <g class="float c"><rect x="168" y="70" width="190" height="250" rx="18" fill="#b8e7f8" stroke="#86cde9" transform="rotate(14 263 195)"/></g>
+        <g class="float b"><rect x="132" y="76" width="190" height="250" rx="18" fill="#e4f5fc" stroke="#a1d9ed" transform="rotate(-11 227 201)"/></g>
+        <g class="float">
+          <rect x="146" y="64" width="196" height="262" rx="18" fill="#11567f" stroke="#246f9b"/>
+          <text x="168" y="98" fill="#9fd6ec" font-size="10" letter-spacing="2" font-family="sans-serif">YOUR NEXT IDEA / 001</text>
+          <polygon points="190,132 211,144 211,168 190,180 169,168 169,144" fill="#29b5e8"/>
+          <text x="166" y="226" fill="#fff" font-size="27" font-weight="800" font-family="sans-serif">ひとつの</text>
+          <text x="166" y="258" fill="#fff" font-size="27" font-weight="800" font-family="sans-serif">アイデアから、</text>
+          <text x="166" y="290" fill="#29b5e8" font-size="27" font-weight="800" font-family="sans-serif">広がる可能性。</text>
+          <line x1="166" y1="306" x2="322" y2="306" stroke="#4d86a8"/>
+          <text x="166" y="320" fill="#cfeaf6" font-size="9" letter-spacing="2" font-family="sans-serif">SEE  →  TRY  →  DEPLOY</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<div class="band"><div class="wrap">
+  <b class="l">A BETTER STARTING POINT</b>
+  <p>業界に共通する課題から、自社の可能性を探す。<strong>データを、より良い意思決定につなげる実践的な方法を体験できます。</strong></p>
+</div></div>
+
+<div class="wrap">
+  <section id="experience">
+    <div class="sec-head">
+      <div><span class="label">THE PACK EXPERIENCE</span><h2>見て、試して、自分のものに。</h2></div>
+      <p>全体像の把握から、自社データでのPoCまで。</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="num">01 / SEE</span><h3>何が変わるかを見る。</h3><p>リスクの発見、傾向の把握、意思決定の改善にどう役立つかを確認し、自社のどこに合うかを判断します。</p></div>
+      <div class="step"><span class="num">02 / TRY</span><h3>サンプルデータで試す。</h3><p>自社のデータを繋がずに、ワークフローを確認できます。セットアップ手順に沿って、Snowflake の機能がどう支えているかを体験します。</p></div>
+      <div class="step"><span class="num">03 / DEPLOY</span><h3>自社向けに仕上げる。</h3><p>サンプルコードと手順から始め、開発環境に自社データを接続します。Cortex Code で、自社の問いと業務に合わせて調整します。</p></div>
+    </div>
+    <p class="fine">公開しているサンプルには、それぞれ前提条件と制約があります。ローカルで動かすものもあるため、自社データを接続する前に、権限とコストを確認してください。</p>
+  </section>
+
+  <section id="catalog">
+    <div class="sec-head">
+      <div><span class="label">THE COLLECTION</span><h2>次の出発点を見つける。</h2></div>
+      <p>目的・業種・課題から探せます。</p>
+    </div>
+    <b style="display:block;margin-bottom:12px;font-size:.95rem">目的から選ぶ</b>
+    <div class="outcomes" id="outcomes"></div>
+    <div class="filters">
+      <label for="q">パックを検索</label>
+      <div class="row">
+        <input id="q" type="search" placeholder="例: 顧客360、Cortex Agent、ABC分析">
+        <select id="ind" aria-label="業種"></select>
+        <select id="fn" aria-label="業務領域"></select>
+      </div>
+      <div class="foot"><span>タイトル・課題・機能タグを検索します。条件は組み合わせられます。</span><button class="linkbtn" id="reset">条件をリセット</button></div>
+    </div>
+    <div class="count" id="count"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>条件に合うパックはありません。</div>
+  </section>
+</div>
+
+<footer id="notes"><div class="wrap">
+  <p>Snow Packs Japan は、説明用に作成した非公式のサンプル集で、Snowflake の公式製品ではなく、Snowflake Support の対象外です。顧客の実データは含まず、すべて合成データまたは公開データを使用しています。本番利用の前に、必ず確認とテストを行ってください。</p>
+  <p>AI が生成する出力には誤りが含まれる場合があります。パックの実行には、お客様のアカウントで Snowflake のクレジットとストレージが消費されます。法務・規制・コンプライアンス・財務上の助言ではありません。</p>
+  <p>Snowflake、Cortex、Snowpark、Streamlit は Snowflake Inc. の商標です。その他の名称は架空のもの、または各所有者に帰属します。サイト構成は <a href="https://sfc-gh-ooral.github.io/snow-packs/">Snow Packs</a>（Apache 2.0）を参考にしています。</p>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
