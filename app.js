@@ -40,7 +40,7 @@ const PACKS = [
     tags: ["Snowflake App Runtime", "Semantic Views", "Cortex Analyst", "Cortex Agents", "Dynamic Tables"],
     author: "Hiroki Watari",
     note: "合成データのみで動作します。実在の企業・店舗・個人とは無関係です。",
-    links: []
+    links: [{ label: "サンプルを試す", href: "try/" }]
   },
 ];
 
