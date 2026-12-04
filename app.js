@@ -32,6 +32,7 @@
     "製造": { color: "#5c7cfa", icon: "M2 20h20M4 20V9l5 3V9l5 3V9l5 3v8" },
     "金融": { color: "#2f6fde", icon: "M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18M12 3l9 5H3z" },
     "メディア": { color: "#ae3ec9", icon: "M4 5h16v11H4zM8 20h8M12 16v4" },
+    "マーケティング": { color: "#0ca678", icon: "M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a3 3 0 0 1 0 6M18 6a7 7 0 0 1 0 12" },
   };
   const DEFAULT_INDUSTRY = { color: "#29b5e8", icon: "M12 2l8.7 5v10L12 22l-8.7-5V7z" };
 
@@ -89,7 +90,8 @@
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(pack.id) || ids.has(pack.id)) throw new Error("Invalid or duplicate pack ID.");
       ids.add(pack.id);
       if (!Array.isArray(pack.features) || !pack.features.length) throw new Error("Invalid feature tags.");
-      if (!safeUrl(pack.pagesUrl) || !safeUrl(pack.repoUrl) || !safeUrl(pack.demoUrl, true)) throw new Error("Pack links must be HTTPS.");
+      if (!safeUrl(pack.pagesUrl) || !safeUrl(pack.repoUrl) || !safeUrl(pack.demoUrl, true) || !safeUrl(pack.sourceUrl, true)) throw new Error("Pack links must be HTTPS.");
+      if (pack.repoNote !== undefined && (typeof pack.repoNote !== "string" || !pack.repoNote.trim())) throw new Error("Invalid repo note.");
       if (pack.outcome !== undefined && !OUTCOMES.some(o => o.id === pack.outcome)) throw new Error("Invalid outcome.");
       if (pack.images !== undefined && (!Array.isArray(pack.images) || pack.images.length > 8 || pack.images.some(image => !/^assets\/packs\/[a-z0-9-]+\.(jpg|png|webp)$/.test(image?.src || "") || !image.alt))) throw new Error("Invalid pack images.");
     }
@@ -232,15 +234,24 @@
     details.setAttribute("aria-haspopup", "dialog");
     details.setAttribute("aria-label", `${pack.title} の詳細`);
     details.addEventListener("click", () => openDetails(pack.id, details));
-    actions.append(details, link("View code ↗", pack.repoUrl, "repo-link", `${pack.title} のリポジトリ`));
+    actions.append(details, repoLink(pack, "repo-link"));
     card.append(actions);
     return card;
   }
 
+  // `repoNote` marks a restricted repository (e.g. employees only) next to View code.
+  function repoLink(pack, className) {
+    const label = `${pack.title} のリポジトリ${pack.repoNote ? `（${pack.repoNote}）` : ""}`;
+    const node = link("View code ↗", pack.repoUrl, className, label);
+    if (pack.repoNote) node.append(element("span", "repo-note", pack.repoNote));
+    return node;
+  }
+
   // ---------- Details drawer ----------
 
+  // The prompt clones `sourceUrl` when the View code repository is not public.
   function cocoPrompt(pack) {
-    return `${pack.repoUrl} をクローンし、README に沿って ${pack.title} の例を同梱の合成データで動かしてください（Snowflake アカウントには接続しないこと）。そのうえでデータモデルを説明し、自社の開発用テーブルに対応づける方法を提案してください。作成や変更をする前に、必ず計画を見せてください。`;
+    return `${pack.sourceUrl || pack.repoUrl} をクローンし、README に沿って ${pack.title} の例を同梱の合成データで動かしてください（Snowflake アカウントには接続しないこと）。そのうえでデータモデルを説明し、自社の開発用テーブルに対応づける方法を提案してください。作成や変更をする前に、必ず計画を見せてください。`;
   }
 
   async function copyText(text) {
@@ -340,7 +351,7 @@
     if (pack.demoUrl) actions.append(link("▶ Try it!", pack.demoUrl, "button primary", `${pack.title} をブラウザで試す`));
     actions.append(
       link("View pack ↗", pack.pagesUrl, pack.demoUrl ? "button secondary" : "button primary", `${pack.title} の説明ページ`),
-      link("View code ↗", pack.repoUrl, "button secondary", `${pack.title} のリポジトリ`),
+      repoLink(pack, "button secondary"),
       copyButton("リンクをコピー", () => shareUrl({ pack: pack.id }), "button secondary"),
     );
     parts.push(actions, element("p", "drawer-note", "合成データで動く説明用の出発点で、そのまま本番で使えるものではありません。"));

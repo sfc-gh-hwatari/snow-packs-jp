@@ -6,23 +6,136 @@
     "industry": "小売",
     "function": "マーチャンダイジング",
     "outcome": "analyze",
-    "features": ["Semantic Views", "Cortex Analyst", "Cortex Agents"],
+    "features": [
+      "Semantic Views",
+      "Cortex Analyst",
+      "Cortex Agents"
+    ],
     "featuresNote": "サンプルモードはブラウザだけで動きます。Snowflake 上で動く Live モードは準備中です。",
-    "tags": ["ID-POS", "POS", "スーパー", "リテール", "ABC分析", "パレート", "バスケット分析", "併売", "リフト", "ブランドスイッチング", "PB", "プライベートブランド", "会員", "顧客属性", "トレンド", "自然言語", "Ask"],
+    "tags": [
+      "ID-POS",
+      "POS",
+      "スーパー",
+      "リテール",
+      "ABC分析",
+      "パレート",
+      "バスケット分析",
+      "併売",
+      "リフト",
+      "ブランドスイッチング",
+      "PB",
+      "プライベートブランド",
+      "会員",
+      "顧客属性",
+      "トレンド",
+      "自然言語",
+      "Ask"
+    ],
     "setup": "local",
     "images": [
-      { "src": "assets/packs/shelfsight-retail-analytics-1.jpg", "alt": "概況：最新月の売上・レシート数・客単価などの KPI と24か月の推移、部門別の構成（合成データ）" },
-      { "src": "assets/packs/shelfsight-retail-analytics-2.jpg", "alt": "ABC分析：上位50商品のパレート図を A・B・C ランクで色分けし、累積構成比を重ねて表示" },
-      { "src": "assets/packs/shelfsight-retail-analytics-3.jpg", "alt": "顧客属性：会員の男女×年代の構成比と、購入者数・リピート率・1人あたり購入額" },
-      { "src": "assets/packs/shelfsight-retail-analytics-4.jpg", "alt": "バスケット分析：豆腐と一緒に買われる鍋つゆ・白菜などをリフト順に並べ、支持度と信頼度も表示" },
-      { "src": "assets/packs/shelfsight-retail-analytics-5.jpg", "alt": "ブランド プロファイリング：PB ヨーグルトの購入者を、カテゴリ購入者と比べた年代・ランク別の指数で表示" },
-      { "src": "assets/packs/shelfsight-retail-analytics-6.jpg", "alt": "ブランド スイッチング：PB 発売前後で主購入ブランドがどう移ったかをフロー図とマトリクスで表示" },
-      { "src": "assets/packs/shelfsight-retail-analytics-7.jpg", "alt": "Ask ShelfSight：日本語の質問に要約・グラフ・表・SQL で回答（サンプル回答であることを明示）" }
+      {
+        "src": "assets/packs/shelfsight-retail-analytics-1.jpg",
+        "alt": "概況：最新月の売上・レシート数・客単価などの KPI と24か月の推移、部門別の構成（合成データ）"
+      },
+      {
+        "src": "assets/packs/shelfsight-retail-analytics-2.jpg",
+        "alt": "ABC分析：上位50商品のパレート図を A・B・C ランクで色分けし、累積構成比を重ねて表示"
+      },
+      {
+        "src": "assets/packs/shelfsight-retail-analytics-3.jpg",
+        "alt": "顧客属性：会員の男女×年代の構成比と、購入者数・リピート率・1人あたり購入額"
+      },
+      {
+        "src": "assets/packs/shelfsight-retail-analytics-4.jpg",
+        "alt": "バスケット分析：豆腐と一緒に買われる鍋つゆ・白菜などをリフト順に並べ、支持度と信頼度も表示"
+      },
+      {
+        "src": "assets/packs/shelfsight-retail-analytics-5.jpg",
+        "alt": "ブランド プロファイリング：PB ヨーグルトの購入者を、カテゴリ購入者と比べた年代・ランク別の指数で表示"
+      },
+      {
+        "src": "assets/packs/shelfsight-retail-analytics-6.jpg",
+        "alt": "ブランド スイッチング：PB 発売前後で主購入ブランドがどう移ったかをフロー図とマトリクスで表示"
+      },
+      {
+        "src": "assets/packs/shelfsight-retail-analytics-7.jpg",
+        "alt": "Ask ShelfSight：日本語の質問に要約・グラフ・表・SQL で回答（サンプル回答であることを明示）"
+      }
     ],
     "pagesUrl": "https://sfc-gh-hwatari.github.io/sfguide-shelfsight-retail-analytics/",
     "demoUrl": "https://sfc-gh-hwatari.github.io/sfguide-shelfsight-retail-analytics/try/",
     "repoUrl": "https://github.com/sfc-gh-hwatari/sfguide-shelfsight-retail-analytics",
     "author": "Hiroki Watari",
+    "updated": "2026-12"
+  },
+  {
+    "id": "lumenswell-activation-hub",
+    "title": "Lumenswell Activation Hub：Snowflake × Braze 共存",
+    "summary": "配信は Braze のまま、顧客360・チャーンと LTV の予測・セグメント・配信文面づくりを Snowflake が受け持つ Composable CDP の例です。Braze へ送る相手と中身を決め、Currents で戻った反応をホールドアウトと比べて本当の効果を測り、次の予測に返すところまでを試せます。",
+    "industry": "マーケティング",
+    "function": "CRM・エンゲージメント",
+    "outcome": "customer",
+    "features": [
+      "Cortex AI Functions",
+      "ML Functions",
+      "Cortex Search",
+      "Cortex Agents",
+      "Semantic Views"
+    ],
+    "featuresNote": "サンプル版はブラウザだけで動き、Braze には接続しません。Snowflake 上で動く Live 版は、元のデモのリポジトリ（Snowflake 社員のみ）にあります。",
+    "tags": [
+      "Braze",
+      "Composable CDP",
+      "CDI",
+      "Currents",
+      "ホールドアウト",
+      "インクリメンタリティ",
+      "リフト",
+      "チャーン",
+      "LTV",
+      "Next Best Action",
+      "セグメント",
+      "K-means",
+      "パーソナライズ",
+      "CRM",
+      "顧客360",
+      "VoC",
+      "マルチモーダル",
+      "広告代理店"
+    ],
+    "setup": "local",
+    "images": [
+      {
+        "src": "assets/packs/lumenswell-activation-hub-1.jpg",
+        "alt": "共存アーキテクチャ：自社データ、Snowflake（頭脳）、Braze（実行チャネル）の役割分担と、対象ユーザー・高チャーン顧客・平均予測LTV などの KPI（合成データ）"
+      },
+      {
+        "src": "assets/packs/lumenswell-activation-hub-2.jpg",
+        "alt": "AI Decisioning：Next Best Action・セグメント・トーンを選んで、Braze の Liquid 変数入りの件名と本文を生成（サンプル生成であることを明示）"
+      },
+      {
+        "src": "assets/packs/lumenswell-activation-hub-3.jpg",
+        "alt": "Braze Activation Console：自然言語で作ったオーディエンスにカスタムイベントを発火し、送ったペイロードを表示"
+      },
+      {
+        "src": "assets/packs/lumenswell-activation-hub-4.jpg",
+        "alt": "クローズドループ効果測定：配信群とホールドアウトの CV 率を比べた真のリフト（+17.5pt）と増分売上"
+      },
+      {
+        "src": "assets/packs/lumenswell-activation-hub-5.jpg",
+        "alt": "統合顧客360：顧客ごとの予測・Next Best Action と、Braze から戻った配信・開封・クリック・CV の履歴"
+      },
+      {
+        "src": "assets/packs/lumenswell-activation-hub-6.jpg",
+        "alt": "AI アナリスト：チャネル別 ROAS の質問に表で回答（サンプル回答であることを明示）"
+      }
+    ],
+    "pagesUrl": "https://sfc-gh-hwatari.github.io/sfguide-lumenswell-activation-hub/",
+    "demoUrl": "https://sfc-gh-hwatari.github.io/sfguide-lumenswell-activation-hub/try/",
+    "repoUrl": "https://github.com/snowflake-corp/tkanno-dev/tree/main/brightwave-activation-hub",
+    "repoNote": "Snowflake 社員のみ",
+    "sourceUrl": "https://github.com/sfc-gh-hwatari/sfguide-lumenswell-activation-hub",
+    "author": "Tsubasa Kanno",
     "updated": "2026-12"
   }
 ]
