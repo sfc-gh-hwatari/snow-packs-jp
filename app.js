@@ -239,12 +239,11 @@
     return card;
   }
 
-  // `repoNote` marks a restricted repository (e.g. employees only) next to View code.
+  // `repoNote` marks a restricted repository (e.g. employees only). It only goes into the link's
+  // accessible name: a visible tag wraps the action rows, so say it in `featuresNote` instead.
   function repoLink(pack, className) {
     const label = `${pack.title} のリポジトリ${pack.repoNote ? `（${pack.repoNote}）` : ""}`;
-    const node = link("View code ↗", pack.repoUrl, className, label);
-    if (pack.repoNote) node.append(element("span", "repo-note", pack.repoNote));
-    return node;
+    return link("View code ↗", pack.repoUrl, className, label);
   }
 
   // ---------- Details drawer ----------

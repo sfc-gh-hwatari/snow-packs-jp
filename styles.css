@@ -176,7 +176,6 @@ input::placeholder { color: var(--muted); opacity: 1; }
 .card-actions .button { font-size: .76rem; padding: 10px 14px; gap: 8px; flex: 1 1 auto; }
 .details-link { padding: 10px 8px; border: 0; background: none; color: var(--accent); font-size: .78rem; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .repo-link { padding: 10px; font-size: .78rem; font-weight: 700; }
-.repo-note { margin-left: 6px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); font-size: .68rem; font-weight: 700; white-space: nowrap; }
 .card-quick { position: absolute; top: 18px; right: 18px; z-index: 2; display: flex; gap: 6px; }
 .try-link { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 4px 11px; border: 1px solid rgba(255, 255, 255, .8); border-radius: 4px; background: rgba(6, 27, 46, .32); color: #fff; font-size: .76rem; font-weight: 780; letter-spacing: .04em; text-decoration: none; }
 .try-link:hover { background: rgba(6, 27, 46, .55); }
