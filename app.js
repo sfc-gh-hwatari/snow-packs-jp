@@ -1,100 +1,474 @@
-const ICONS = {
-  retail: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
-  mkt: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>',
-  chart: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>',
-  users: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
-  shield: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
-  bolt: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>'
-};
+// Snow Packs Japan catalog. Renders packs.json into cards, a details drawer, and
+// a hero that crossfades between card art, a screenshot wall, and a polar bear.
+// Structure adapted from Snow Packs (https://sfc-gh-ooral.github.io/snow-packs/, Apache 2.0).
+(() => {
+  const search = document.querySelector("#search");
+  const filters = document.querySelector("#filters");
+  const grid = document.querySelector("#pack-grid");
+  const status = document.querySelector("#results-status");
+  const error = document.querySelector("#load-error");
+  const empty = document.querySelector("#empty-state");
+  const outcomeTiles = document.querySelector("#outcome-tiles");
+  const dialog = document.querySelector("#pack-dialog");
+  const drawer = document.querySelector("#drawer-content");
+  const copyStatus = document.querySelector("#copy-status");
+  const selection = { industry: "", function: "", outcome: "" };
+  let packs = [];
+  let openPackId = "";
 
-const OUTCOMES = [
-  { id: "analyze", icon: "chart", title: "購買・売上を分析する", desc: "売れ筋・顧客・店舗の動きを、すばやくつかむ。" },
-  { id: "customer", icon: "users", title: "顧客に価値を届ける", desc: "顧客を理解し、AI で最適な施策につなげる。" },
-  { id: "govern", icon: "shield", title: "データを安全に活用する", desc: "権限・マスキング・監査を保ちながら活用する。" },
-  { id: "efficiency", icon: "bolt", title: "業務を効率化する", desc: "文書・問い合わせ・定型業務を AI で軽くする。" }
-];
+  const SVG_NS = "http://www.w3.org/2000/svg";
 
-const THUMBS = {
-  pareto: `<svg class="bg" viewBox="0 0 420 196" preserveAspectRatio="xMidYMid slice">
-    <defs><linearGradient id="g1" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#2b5fd9"/><stop offset=".6" stop-color="#1f7ac9"/><stop offset="1" stop-color="#1397c7"/></linearGradient>
-    <pattern id="p1" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r="1.2" fill="#fff" opacity=".13"/></pattern></defs>
-    <rect width="420" height="196" fill="url(#g1)"/><rect width="420" height="196" fill="url(#p1)"/><g transform="translate(210 98) scale(.74) translate(-270 -98)">
-    <g transform="translate(250 42)" fill="#fff">
-      <rect x="0" y="0" width="22" height="112" rx="3" opacity=".95"/><rect x="30" y="30" width="22" height="82" rx="3" opacity=".85"/>
-      <rect x="60" y="52" width="22" height="60" rx="3" opacity=".75"/><rect x="90" y="70" width="22" height="42" rx="3" opacity=".65"/>
-      <rect x="120" y="82" width="22" height="30" rx="3" opacity=".55"/><rect x="150" y="92" width="22" height="20" rx="3" opacity=".45"/>
-      <rect x="180" y="98" width="22" height="14" rx="3" opacity=".38"/><rect x="210" y="102" width="22" height="10" rx="3" opacity=".3"/>
-      <polyline points="11,-4 41,14 71,26 101,34 131,40 161,44 191,46 221,47" fill="none" stroke="#9fe8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      <g fill="#9fe8ff"><circle cx="11" cy="-4" r="4"/><circle cx="71" cy="26" r="4"/><circle cx="131" cy="40" r="4"/><circle cx="221" cy="47" r="4"/></g>
-      <line x1="0" y1="112" x2="232" y2="112" stroke="#fff" stroke-opacity=".6"/>
-    </g>
-    <g transform="translate(40 80)" fill="#fff"><text font-size="12" opacity=".8" letter-spacing="2" font-family="sans-serif">ABC ANALYSIS</text><text y="34" font-size="30" font-weight="800" font-family="sans-serif">ID-POS</text><text y="64" font-size="13" opacity=".85" font-family="sans-serif">商品 × 店舗 × 会員</text></g></g></svg>`,
-};
+  // Each pack's `outcome` must be one of these ids.
+  const OUTCOMES = [
+    { id: "analyze", title: "購買・売上を分析する", blurb: "売れ筋・顧客・店舗の動きを、すばやくつかむ。", icon: "M3 3v18h18M7 15l4-4 3 3 5-6" },
+    { id: "customer", title: "顧客に価値を届ける", blurb: "顧客を理解し、AI で次の施策につなげる。", icon: "M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20a6 6 0 0 1 12 0M16 11a3 3 0 1 0 0-6M16 14a6 6 0 0 1 6 6" },
+    { id: "govern", title: "データを安全に活用する", blurb: "権限・マスキング・監査を保ちながら使う。", icon: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4" },
+    { id: "efficiency", title: "業務を効率化する", blurb: "文書・問い合わせ・定型業務を AI で軽くする。", icon: "M13 2 3 14h9l-1 8 10-12h-9z" },
+  ];
 
-const PACKS = [
-  {
-    id: "id-pos-analytics",
-    title: "ID-POS 分析デモ",
-    industry: "小売", fn: "購買データ分析", icon: "retail", thumb: "pareto", tryHref: "try/", outcomes: ["analyze"],
-    summary: "ID-POS データを、ABC分析・トレンド・バスケット・ブランド分析・AI アナリストで横断的に分析します。大規模な購買データを、店舗・商品・会員の条件で絞り込みながら検証できます。",
-    tags: ["Snowflake App Runtime", "Semantic Views", "Cortex Analyst", "Cortex Agents", "Dynamic Tables"],
-    author: "Hiroki Watari",
-    note: "合成データのみで動作します。実在の企業・店舗・個人とは無関係です。",
-    links: [{ label: "サンプルを試す", href: "try/" }]
-  },
-];
+  // Color and icon per industry for card headers. Unknown industries fall back to the Snowflake blue hexagon.
+  const INDUSTRIES = {
+    "小売": { color: "#e8590c", icon: "M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0" },
+    "製造": { color: "#5c7cfa", icon: "M2 20h20M4 20V9l5 3V9l5 3V9l5 3v8" },
+    "金融": { color: "#2f6fde", icon: "M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18M12 3l9 5H3z" },
+    "メディア": { color: "#ae3ec9", icon: "M4 5h16v11H4zM8 20h8M12 16v4" },
+  };
+  const DEFAULT_INDUSTRY = { color: "#29b5e8", icon: "M12 2l8.7 5v10L12 22l-8.7-5V7z" };
 
-const $ = (id) => document.getElementById(id);
-const state = { q: "", ind: "", fn: "", outcome: "" };
-const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const uniq = (k) => [...new Set(PACKS.map(p => p[k]))];
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
 
-function fillSelect(el, label, values) {
-  el.innerHTML = `<option value="">${label}</option>` + values.map(v => `<option>${esc(v)}</option>`).join("");
-}
+  function link(text, url, className, accessibleLabel) {
+    const node = element("a", className, text);
+    node.href = url;
+    // Every pack link leaves the site, so it opens in a new tab and says so to screen readers.
+    node.target = "_blank";
+    node.rel = "noopener noreferrer";
+    node.setAttribute("aria-label", `${accessibleLabel || text.replace(/[↗▶]/g, "").trim()}（新しいタブで開く）`);
+    return node;
+  }
 
-function renderOutcomes() {
-  $("outcomes").innerHTML = OUTCOMES.map(o => `
-    <button class="outcome" data-id="${o.id}" aria-pressed="${state.outcome === o.id}">
-      <span class="ico">${ICONS[o.icon]}</span><span><b>${o.title}</b><span>${o.desc}</span></span>
-    </button>`).join("");
-  $("outcomes").querySelectorAll("button").forEach(b => b.onclick = () => {
-    state.outcome = state.outcome === b.dataset.id ? "" : b.dataset.id; renderOutcomes(); render();
+  function icon(path, className) {
+    const svg = document.createElementNS(SVG_NS, "svg");
+    for (const [k, v] of Object.entries({ viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "1.8", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true", focusable: "false" })) svg.setAttribute(k, v);
+    if (className) svg.setAttribute("class", className);
+    const shape = document.createElementNS(SVG_NS, "path");
+    shape.setAttribute("d", path);
+    svg.append(shape);
+    return svg;
+  }
+
+  function industryBand(pack, className = "card-visual") {
+    const style = INDUSTRIES[pack.industry] || DEFAULT_INDUSTRY;
+    const band = element("div", className);
+    band.setAttribute("aria-hidden", "true");
+    band.style.setProperty("--ind", style.color);
+    band.append(icon(style.icon, "band-icon"), icon(style.icon, "band-watermark"));
+    return band;
+  }
+
+  function safeUrl(value, optional = false) {
+    if (optional && (value === "" || value === undefined)) return true;
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" && !url.username && !url.password;
+    } catch {
+      return false;
+    }
+  }
+
+  function validateCatalog(data) {
+    if (!Array.isArray(data)) throw new Error("Catalog must be an array.");
+    const ids = new Set();
+    for (const pack of data) {
+      if (!pack || ["id", "title", "summary", "industry", "function", "author", "updated"].some(key => typeof pack[key] !== "string" || !pack[key].trim())) throw new Error("Missing pack metadata.");
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(pack.id) || ids.has(pack.id)) throw new Error("Invalid or duplicate pack ID.");
+      ids.add(pack.id);
+      if (!Array.isArray(pack.features) || !pack.features.length) throw new Error("Invalid feature tags.");
+      if (!safeUrl(pack.pagesUrl) || !safeUrl(pack.repoUrl) || !safeUrl(pack.demoUrl, true)) throw new Error("Pack links must be HTTPS.");
+      if (pack.outcome !== undefined && !OUTCOMES.some(o => o.id === pack.outcome)) throw new Error("Invalid outcome.");
+      if (pack.images !== undefined && (!Array.isArray(pack.images) || pack.images.length > 8 || pack.images.some(image => !/^assets\/packs\/[a-z0-9-]+\.(jpg|png|webp)$/.test(image?.src || "") || !image.alt))) throw new Error("Invalid pack images.");
+    }
+    return data;
+  }
+
+  // ---------- Hero: card art -> screenshot wall -> polar bear, slow crossfades ----------
+
+  const SCENE_MS = { art: 8000, wall: 14000, bear: 8000 };
+  const FIRST_MS = 2500;
+  const ORDER = ["art", "wall", "bear"];
+
+  function buildHero() {
+    const wall = document.querySelector("#hero-wall");
+    const art = wall.parentElement;
+    const shots = packs.flatMap(pack => (pack.images || []).map(image => ({ ...image, title: pack.title }))).slice(0, 24);
+    // With reduced motion or Data Saver the card art stays put.
+    if (shots.length < 4 || matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData) return;
+    const columns = [shots.filter((_, n) => n % 2 === 0), shots.filter((_, n) => n % 2 === 1)];
+    wall.replaceChildren(...columns.map((column, n) => {
+      const track = element("div", `wall-track wall-track-${n + 1}`);
+      // The column repeats as two identical halves so the scroll animation can loop seamlessly.
+      for (const shot of [...column, ...column, ...column, ...column]) {
+        const tile = element("figure", "wall-tile");
+        const img = element("img");
+        Object.assign(img, { src: shot.src, alt: "", width: 960, height: 600, decoding: "async", loading: "lazy" });
+        tile.append(img, element("figcaption", "", shot.title));
+        track.append(tile);
+      }
+      const col = element("div", "wall-column");
+      col.append(track);
+      return col;
+    }));
+    wall.hidden = false;
+    art.classList.add("has-wall");
+    art.dataset.scene = "art";
+    const pause = document.querySelector("#wall-pause");
+    let timer;
+    const next = () => {
+      const scene = ORDER[(ORDER.indexOf(art.dataset.scene) + 1) % ORDER.length];
+      art.dataset.scene = scene;
+      timer = setTimeout(next, SCENE_MS[scene]);
+    };
+    timer = setTimeout(next, FIRST_MS);
+    pause.hidden = false;
+    pause.addEventListener("click", () => {
+      const paused = art.classList.toggle("wall-paused");
+      pause.setAttribute("aria-pressed", String(paused));
+      pause.textContent = paused ? "アニメーションを再開" : "アニメーションを停止";
+      clearTimeout(timer);
+      if (!paused) timer = setTimeout(next, SCENE_MS[art.dataset.scene]);
+    });
+  }
+
+  // ---------- Outcome tiles and filters ----------
+
+  function buildOutcomes() {
+    outcomeTiles.replaceChildren(...OUTCOMES.map(outcome => {
+      const tile = element("button", "outcome-tile");
+      tile.type = "button";
+      tile.dataset.outcome = outcome.id;
+      tile.setAttribute("aria-pressed", String(selection.outcome === outcome.id));
+      const count = packs.filter(pack => pack.outcome === outcome.id).length;
+      const text = element("span", "outcome-text");
+      text.append(element("strong", "", outcome.title), element("span", "outcome-blurb", outcome.blurb), element("span", "outcome-count", count ? `${count} 件のパック` : "準備中"));
+      tile.append(icon(outcome.icon, "outcome-icon"), text);
+      tile.addEventListener("click", () => {
+        selection.outcome = selection.outcome === outcome.id ? "" : outcome.id;
+        updateChips();
+        render();
+      });
+      return tile;
+    }));
+  }
+
+  function buildFilters() {
+    filters.replaceChildren();
+    for (const [key, label, all] of [["industry", "業種", "すべての業種"], ["function", "業務領域", "すべての業務領域"]]) {
+      const wrap = element("div", "filter-select");
+      const select = element("select");
+      select.id = `filter-${key}`;
+      select.dataset.filter = key;
+      const name = element("label", "sr-only", label);
+      name.htmlFor = select.id;
+      select.append(new Option(all, ""));
+      for (const value of [...new Set(packs.map(pack => pack[key]))].sort()) {
+        select.append(new Option(`${value}（${packs.filter(pack => pack[key] === value).length}）`, value));
+      }
+      select.value = selection[key];
+      select.addEventListener("change", () => { selection[key] = select.value; updateChips(); render(); });
+      wrap.append(name, select);
+      filters.append(wrap);
+    }
+  }
+
+  function updateChips() {
+    filters.querySelectorAll("select").forEach(select => {
+      select.value = selection[select.dataset.filter];
+      select.classList.toggle("active", Boolean(select.value));
+    });
+    outcomeTiles.querySelectorAll("button").forEach(tile => tile.setAttribute("aria-pressed", String(selection.outcome === tile.dataset.outcome)));
+  }
+
+  // ---------- Cards ----------
+
+  function packCard(pack) {
+    const card = element("article", "pack-card");
+    card.dataset.packId = pack.id;
+    card.setAttribute("aria-labelledby", `pack-${pack.id}`);
+    const badges = element("div", "card-top");
+    const labels = element("span", "card-badges");
+    labels.append(element("span", "badge", pack.industry), element("span", "badge function-badge", pack.function));
+    badges.append(labels);
+    const heading = element("h3");
+    heading.id = `pack-${pack.id}`;
+    const titleButton = element("button", "title-button", pack.title);
+    titleButton.type = "button";
+    titleButton.setAttribute("aria-haspopup", "dialog");
+    titleButton.addEventListener("click", () => openDetails(pack.id, titleButton));
+    heading.append(titleButton);
+    card.append(industryBand(pack), badges, heading, element("p", "pack-summary", pack.summary));
+    // A working app beats screenshots: cards with a hosted example show Try it! in the band.
+    if (pack.demoUrl) {
+      const quick = element("span", "card-quick");
+      quick.append(link("▶ Try it!", pack.demoUrl, "try-link", `${pack.title} をブラウザで試す`));
+      card.append(quick);
+    }
+    const owner = element("p", "pack-owner", "作成 ");
+    owner.append(element("span", "owner-name", pack.author));
+    card.append(owner);
+    const features = element("ul", "feature-tags");
+    features.setAttribute("aria-label", "Snowflake の機能");
+    pack.features.forEach(feature => features.append(element("li", "", feature)));
+    card.append(features);
+    if (pack.featuresNote) card.append(element("p", "card-note", pack.featuresNote));
+    const actions = element("div", "card-actions");
+    actions.append(link("View pack ↗", pack.pagesUrl, "button primary", `${pack.title} の説明ページ`));
+    const details = element("button", "details-link", "Details");
+    details.type = "button";
+    details.setAttribute("aria-haspopup", "dialog");
+    details.setAttribute("aria-label", `${pack.title} の詳細`);
+    details.addEventListener("click", () => openDetails(pack.id, details));
+    actions.append(details, link("View code ↗", pack.repoUrl, "repo-link", `${pack.title} のリポジトリ`));
+    card.append(actions);
+    return card;
+  }
+
+  // ---------- Details drawer ----------
+
+  function cocoPrompt(pack) {
+    return `${pack.repoUrl} をクローンし、README に沿って ${pack.title} の例を同梱の合成データで動かしてください（Snowflake アカウントには接続しないこと）。そのうえでデータモデルを説明し、自社の開発用テーブルに対応づける方法を提案してください。作成や変更をする前に、必ず計画を見せてください。`;
+  }
+
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      const area = element("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.append(area);
+      area.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch { ok = false; }
+      area.remove();
+      return ok;
+    }
+  }
+
+  function copyButton(label, getText, className = "button secondary") {
+    const button = element("button", className, label);
+    button.type = "button";
+    button.addEventListener("click", async () => {
+      const ok = await copyText(getText());
+      button.textContent = ok ? "コピーしました" : "コピーできませんでした";
+      copyStatus.textContent = ok ? `${label}：クリップボードにコピーしました。` : "コピーできませんでした。テキストを選択してコピーしてください。";
+      setTimeout(() => { button.textContent = label; }, 1800);
+    });
+    return button;
+  }
+
+  function gallery(pack) {
+    const box = element("div", "drawer-gallery");
+    const main = element("img", "drawer-shot");
+    main.width = 960;
+    main.height = 600;
+    const caption = element("p", "drawer-caption");
+    const thumbs = element("div", "drawer-thumbs");
+    const select = n => {
+      main.src = pack.images[n].src;
+      main.alt = pack.images[n].alt;
+      caption.textContent = `${n + 1}/${pack.images.length} · ${pack.images[n].alt}`;
+      thumbs.querySelectorAll("button").forEach((thumb, i) => thumb.setAttribute("aria-current", String(i === n)));
+    };
+    pack.images.forEach((image, n) => {
+      const thumb = element("button", "drawer-thumb");
+      thumb.type = "button";
+      thumb.setAttribute("aria-label", `スクリーンショット ${n + 1}：${image.alt}`);
+      const img = element("img");
+      Object.assign(img, { src: image.src, alt: "", width: 160, height: 100, loading: "lazy" });
+      thumb.append(img);
+      thumb.addEventListener("click", () => select(n));
+      thumbs.append(thumb);
+    });
+    box.append(main, caption);
+    if (pack.images.length > 1) box.append(thumbs);
+    select(0);
+    return box;
+  }
+
+  function section(title, ...content) {
+    const block = element("section", "drawer-section");
+    block.append(element("h3", "", title), ...content);
+    return block;
+  }
+
+  function renderDetails(pack) {
+    const outcome = OUTCOMES.find(item => item.id === pack.outcome);
+    const badges = element("div", "card-top");
+    const labels = element("span", "card-badges");
+    labels.append(element("span", "badge", pack.industry), element("span", "badge function-badge", pack.function));
+    badges.append(labels);
+    const title = element("h2", "drawer-title", pack.title);
+    title.id = "drawer-title";
+    const owner = element("p", "drawer-owner", "作成 ");
+    owner.append(element("span", "owner-name", pack.author), ` · 最終確認 ${pack.updated.replace("-", "年")}月`);
+    const parts = [industryBand(pack, "drawer-visual"), badges, title, element("p", "drawer-summary", pack.summary), owner];
+    if (outcome) {
+      const chip = element("p", "drawer-outcome");
+      chip.append(icon(outcome.icon, "outcome-icon"), outcome.title);
+      parts.push(chip);
+    }
+    if (pack.images) parts.push(gallery(pack));
+    const features = element("ul", "feature-tags");
+    pack.features.forEach(feature => features.append(element("li", "", feature)));
+    parts.push(section("Snowflake の機能", features, ...(pack.featuresNote ? [element("p", "", pack.featuresNote)] : [])));
+    const runs = pack.demoUrl
+      ? "合成データで、ブラウザだけで動きます。アカウントもインストールも不要です。手元で動かす手順はリポジトリの README にあります。"
+      : "同梱のサンプルデータで、Snowflake アカウントなしで動きます。手順はリポジトリの README にあります。";
+    parts.push(section("試す", element("p", "", runs)));
+    const prompt = element("pre", "coco-prompt");
+    prompt.textContent = cocoPrompt(pack);
+    parts.push(section("Cortex Code で自分のものに", element("p", "", "Cortex Code を開き、このプロンプトを貼り付けて始めます。"), prompt, copyButton("プロンプトをコピー", () => cocoPrompt(pack))));
+    const actions = element("div", "drawer-actions");
+    if (pack.demoUrl) actions.append(link("▶ Try it!", pack.demoUrl, "button primary", `${pack.title} をブラウザで試す`));
+    actions.append(
+      link("View pack ↗", pack.pagesUrl, pack.demoUrl ? "button secondary" : "button primary", `${pack.title} の説明ページ`),
+      link("View code ↗", pack.repoUrl, "button secondary", `${pack.title} のリポジトリ`),
+      copyButton("リンクをコピー", () => shareUrl({ pack: pack.id }), "button secondary"),
+    );
+    parts.push(actions, element("p", "drawer-note", "合成データで動く説明用の出発点で、そのまま本番で使えるものではありません。"));
+    drawer.replaceChildren(...parts);
+  }
+
+  let lastTrigger = null;
+
+  function openDetails(id, trigger) {
+    const pack = packs.find(item => item.id === id);
+    if (!pack) return;
+    lastTrigger = trigger || null;
+    openPackId = id;
+    renderDetails(pack);
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+    document.querySelector("#drawer-close").focus();
+    syncUrl();
+  }
+
+  dialog.addEventListener("close", () => {
+    const closedId = openPackId;
+    openPackId = "";
+    syncUrl();
+    const fallback = grid.querySelector(`[data-pack-id="${CSS.escape(closedId)}"] .title-button`);
+    const target = lastTrigger && document.contains(lastTrigger) ? lastTrigger : fallback;
+    if (target) target.focus({ preventScroll: true });
   });
-}
+  dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+  document.querySelector("#drawer-close").addEventListener("click", () => dialog.close());
 
-function render() {
-  const q = state.q.trim().toLowerCase();
-  const list = PACKS.filter(p =>
-    (!state.ind || p.industry === state.ind) && (!state.fn || p.fn === state.fn) &&
-    (!state.outcome || p.outcomes.includes(state.outcome)) &&
-    (!q || [p.title, p.summary, p.industry, p.fn, ...p.tags].join(" ").toLowerCase().includes(q)));
-  $("count").textContent = `${list.length} 件のパックを表示 · 全 ${PACKS.length} 件`;
-  $("empty").hidden = list.length > 0;
-  $("grid").innerHTML = list.map(p => `
-    <article class="card" id="${p.id}">
-      ${p.tryHref ? `<a class="thumb" href="${p.tryHref}" aria-label="${esc(p.title)} を試す">${THUMBS[p.thumb]}<div class="ind">${ICONS[p.icon]}${esc(p.industry)}</div><div class="badge">▶ Try it!</div></a>` : `<div class="thumb">${THUMBS[p.thumb]}<div class="ind">${ICONS[p.icon]}${esc(p.industry)}</div></div>`}
-      <div class="body">
-        <div class="pills"><span>${esc(p.industry)}</span><span>${esc(p.fn)}</span></div>
-        <h3>${esc(p.title)}</h3>
-        <p class="s">${esc(p.summary)}</p>
-        <div class="by">作成者 <b>${esc(p.author)}</b></div>
-        <div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
-        <div class="note">${esc(p.note)}</div>
-        <div class="actions">${p.links.length
-          ? p.links.map((l, i) => `<a class="${i ? "" : "button"}" href="${l.href}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")
-          : `<span class="soon">公開準備中</span>`}</div>
-      </div>
-    </article>`).join("");
-}
+  // ---------- Shareable URLs: ?q=&outcome=&industry=&function=&pack= ----------
 
-fillSelect($("ind"), "すべての業種", uniq("industry"));
-fillSelect($("fn"), "すべての業務領域", uniq("fn"));
-$("q").oninput = e => { state.q = e.target.value; render(); };
-$("ind").onchange = e => { state.ind = e.target.value; render(); };
-$("fn").onchange = e => { state.fn = e.target.value; render(); };
-$("reset").onclick = () => {
-  Object.assign(state, { q: "", ind: "", fn: "", outcome: "" });
-  $("q").value = ""; $("ind").value = ""; $("fn").value = ""; renderOutcomes(); render();
-};
-renderOutcomes(); render();
+  function shareUrl(overrides = {}) {
+    const state = { q: search.value.trim(), ...selection, pack: openPackId, ...overrides };
+    const params = new URLSearchParams();
+    for (const key of ["q", "outcome", "industry", "function", "pack"]) if (state[key]) params.set(key, state[key]);
+    const query = params.toString();
+    return `${location.origin}${location.pathname}${query ? `?${query}` : ""}`;
+  }
+
+  function syncUrl() {
+    const url = shareUrl();
+    if (url !== location.href.split("#")[0]) history.replaceState(null, "", url + location.hash);
+  }
+
+  function applyUrl() {
+    const params = new URLSearchParams(location.search);
+    const known = key => new Set(packs.map(pack => pack[key]));
+    const q = (params.get("q") || "").slice(0, 100);
+    if (q) search.value = q;
+    if (known("industry").has(params.get("industry"))) selection.industry = params.get("industry");
+    if (known("function").has(params.get("function"))) selection.function = params.get("function");
+    if (OUTCOMES.some(outcome => outcome.id === params.get("outcome"))) selection.outcome = params.get("outcome");
+    const pack = params.get("pack");
+    return { pack, shared: Boolean(q || selection.industry || selection.function || selection.outcome || pack) };
+  }
+
+  // ---------- Render ----------
+
+  function render() {
+    const terms = search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+    const matches = packs.filter(pack => {
+      const outcome = OUTCOMES.find(item => item.id === pack.outcome);
+      const content = [pack.title, pack.summary, pack.industry, pack.function, outcome?.title || "", ...pack.features, ...(pack.tags || [])].join(" ").toLocaleLowerCase();
+      return terms.every(term => content.includes(term)) && Object.entries(selection).every(([key, value]) => !value || pack[key] === value);
+    });
+    grid.replaceChildren(...matches.map(packCard));
+    empty.hidden = matches.length !== 0;
+    status.textContent = `${matches.length} 件のパックを表示 · 全 ${packs.length} 件`;
+    syncUrl();
+  }
+
+  function buildContributors() {
+    const strip = document.querySelector("#contributors");
+    const people = new Map();
+    packs.forEach(pack => people.set(pack.author, (people.get(pack.author) || 0) + 1));
+    const list = strip.querySelector("ul");
+    list.replaceChildren(...[...people.entries()].sort((a, b) => b[1] - a[1]).map(([name, count]) => {
+      const item = element("li", "contributor");
+      item.append(element("span", "owner-name", name), element("span", "contributor-count", `${count} 件`));
+      return item;
+    }));
+    strip.hidden = !people.size;
+  }
+
+  function reset() {
+    search.value = "";
+    Object.keys(selection).forEach(key => { selection[key] = ""; });
+    updateChips();
+    render();
+    search.focus();
+  }
+
+  async function load() {
+    error.hidden = true;
+    status.textContent = "カタログを読み込んでいます…";
+    try {
+      const response = await fetch("./packs.json", { credentials: "omit", cache: "no-cache" });
+      if (!response.ok) throw new Error(`Catalog request failed (${response.status}).`);
+      packs = validateCatalog(await response.json());
+      const { pack, shared } = applyUrl();
+      buildHero();
+      buildOutcomes();
+      buildFilters();
+      updateChips();
+      render();
+      buildContributors();
+      if (shared) document.querySelector("#catalog").scrollIntoView();
+      if (pack) openDetails(pack);
+    } catch (failure) {
+      error.hidden = false;
+      status.textContent = "カタログを表示できません。";
+      console.error("Snow Packs Japan:", failure.message);
+    }
+  }
+
+  const copyView = document.querySelector("#copy-view");
+  copyView.addEventListener("click", async () => {
+    const label = "この表示のリンクをコピー";
+    const ok = await copyText(shareUrl({ pack: "" }));
+    copyView.textContent = ok ? "コピーしました" : "コピーできませんでした";
+    copyStatus.textContent = ok ? "この表示へのリンクをコピーしました。" : "コピーできませんでした。";
+    setTimeout(() => { copyView.textContent = label; }, 1800);
+  });
+  search.addEventListener("input", render);
+  document.querySelector("#reset-filters").addEventListener("click", reset);
+  document.querySelector("#reset-empty").addEventListener("click", reset);
+  document.querySelector("#retry-load").addEventListener("click", load);
+  load();
+})();

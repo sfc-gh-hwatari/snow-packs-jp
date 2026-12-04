@@ -1,102 +1,165 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Snow Packs Japan | 業界のアイデアを、動くサンプルで</title>
-<meta name="description" content="日本のお客様の業務に近い題材で、Snowflake の活用イメージを動くサンプルで確認できるデモ集。">
-<link rel="icon" href="assets/favicon.svg">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#11567f">
+  <meta name="description" content="日本のお客様の業務に近い題材で、Snowflake の活用イメージを動くサンプルで確認できるデモ集です。合成データで、ブラウザからすぐに試せます。">
+  <title>Snow Packs Japan | 業界のアイデアを、動くサンプルで</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://sfc-gh-hwatari.github.io/snow-packs-jp/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Snow Packs Japan | 業界のアイデアを、動くサンプルで">
+  <meta property="og:description" content="日本のお客様の業務に近い題材を、動くサンプルで。見て、試して、自分のものに。">
+  <meta property="og:image" content="https://sfc-gh-hwatari.github.io/snow-packs-jp/assets/packs/shelfsight-retail-analytics-1.jpg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-<div class="wrap">
-  <header class="site-header">
-    <a class="wordmark" href="#top"><span class="mark"></span>Snow Packs<small>JAPAN</small></a>
-    <nav><a href="#experience">体験の流れ</a><a href="#catalog">カタログ</a><a href="#notes">注意事項</a></nav>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="#" aria-label="Snow Packs Japan ホーム"><span class="mark" aria-hidden="true"></span>Snow Packs<span class="wordmark-note">JAPAN EDITION</span></a>
+    <nav aria-label="ページ内リンク"><a href="#experience">体験の流れ</a><a href="#catalog">カタログ</a><a href="#notes">注意事項</a></nav>
   </header>
-
-  <div class="hero" id="top">
-    <div>
-      <div class="eyebrow"><span class="dot"></span>SNOWFLAKE で、できることを体験する</div>
-      <h1>Snow Packs<span>.</span></h1>
-      <p class="subtitle">Japan Edition</p>
-      <p class="tagline">業界のアイデアを、<em>自社の最初の一歩に。</em></p>
-      <p class="desc">日本のお客様の業務に近い題材を、動くサンプルで体験できます。課題の見つけ方から、AI による分析・活用の進め方まで。自社に合うアイデアを見つけてください。</p>
-      <a class="button" href="#catalog">パックを探す <span>↓</span></a>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 480 400" fill="none">
-        <defs>
-          <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="currentColor" opacity=".25"/></pattern>
-          <radialGradient id="fade"><stop offset=".35" stop-color="#fff"/><stop offset=".75" stop-color="#000"/></radialGradient>
-          <mask id="m"><rect width="480" height="400" fill="url(#fade)"/></mask>
-        </defs>
-        <g style="color:#7fa5b8" mask="url(#m)"><rect width="480" height="400" fill="url(#dots)"/></g>
-        <circle cx="240" cy="200" r="165" stroke="#9fc3d4" stroke-opacity=".6"/>
-        <circle cx="240" cy="200" r="195" stroke="#9fc3d4" stroke-opacity=".45" stroke-dasharray="4 6"/>
-        <g class="float c"><rect x="168" y="70" width="190" height="250" rx="18" fill="#b8e7f8" stroke="#86cde9" transform="rotate(14 263 195)"/></g>
-        <g class="float b"><rect x="132" y="76" width="190" height="250" rx="18" fill="#e4f5fc" stroke="#a1d9ed" transform="rotate(-11 227 201)"/></g>
-        <g class="float">
-          <rect x="146" y="64" width="196" height="262" rx="18" fill="#11567f" stroke="#246f9b"/>
-          <text x="168" y="98" fill="#9fd6ec" font-size="10" letter-spacing="2" font-family="sans-serif">YOUR NEXT IDEA / 001</text>
-          <polygon points="190,132 211,144 211,168 190,180 169,168 169,144" fill="#29b5e8"/>
-          <text x="166" y="226" fill="#fff" font-size="27" font-weight="800" font-family="sans-serif">ひとつの</text>
-          <text x="166" y="258" fill="#fff" font-size="27" font-weight="800" font-family="sans-serif">アイデアから、</text>
-          <text x="166" y="290" fill="#29b5e8" font-size="27" font-weight="800" font-family="sans-serif">広がる可能性。</text>
-          <line x1="166" y1="306" x2="322" y2="306" stroke="#4d86a8"/>
-          <text x="166" y="320" fill="#cfeaf6" font-size="9" letter-spacing="2" font-family="sans-serif">SEE  →  TRY  →  DEPLOY</text>
-        </g>
-      </svg>
-    </div>
-  </div>
-</div>
-
-<div class="band"><div class="wrap">
-  <b class="l">A BETTER STARTING POINT</b>
-  <p>業界に共通する課題から、自社の可能性を探す。<strong>データを、より良い意思決定につなげる実践的な方法を体験できます。</strong></p>
-</div></div>
-
-<div class="wrap">
-  <section id="experience">
-    <div class="sec-head">
-      <div><span class="label">THE PACK EXPERIENCE</span><h2>見て、試して、自分のものに。</h2></div>
-      <p>全体像の把握から、自社データでのPoCまで。</p>
-    </div>
-    <div class="steps">
-      <div class="step"><span class="num">01 / SEE</span><h3>何が変わるかを見る。</h3><p>リスクの発見、傾向の把握、意思決定の改善にどう役立つかを確認し、自社のどこに合うかを判断します。</p></div>
-      <div class="step"><span class="num">02 / TRY</span><h3>サンプルデータで試す。</h3><p>自社のデータを繋がずに、ワークフローを確認できます。セットアップ手順に沿って、Snowflake の機能がどう支えているかを体験します。</p></div>
-      <div class="step"><span class="num">03 / DEPLOY</span><h3>自社向けに仕上げる。</h3><p>サンプルコードと手順から始め、開発環境に自社データを接続します。Cortex Code で、自社の問いと業務に合わせて調整します。</p></div>
-    </div>
-    <p class="fine">公開しているサンプルには、それぞれ前提条件と制約があります。ローカルで動かすものもあるため、自社データを接続する前に、権限とコストを確認してください。</p>
-  </section>
-
-  <section id="catalog">
-    <div class="sec-head">
-      <div><span class="label">THE COLLECTION</span><h2>次の出発点を見つける。</h2></div>
-      <p>目的・業種・課題から探せます。</p>
-    </div>
-    <b style="display:block;margin-bottom:12px;font-size:.95rem">目的から選ぶ</b>
-    <div class="outcomes" id="outcomes"></div>
-    <div class="filters">
-      <label for="q">パックを検索</label>
-      <div class="row">
-        <input id="q" type="search" placeholder="例: 顧客360、Cortex Agent、ABC分析">
-        <select id="ind" aria-label="業種"></select>
-        <select id="fn" aria-label="業務領域"></select>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>SNOWFLAKE で、できることを体験する</p>
+        <h1 id="hero-title">Snow Packs<span class="hero-period">.</span></h1>
+        <p class="hero-subtitle">Japan Edition</p>
+        <p class="hero-tagline">業界のアイデアを、<br><span>自社の最初の一歩に。</span></p>
+        <p class="hero-description">日本のお客様の業務に近い題材を、動くサンプルで体験できます。課題の見つけ方から、AI による分析・活用の進め方まで。自社に合うアイデアを見つけてください。</p>
+        <div class="actions"><a class="button primary" href="#catalog">パックを探す <span aria-hidden="true">↓</span></a></div>
       </div>
-      <div class="foot"><span>タイトル・課題・機能タグを検索します。条件は組み合わせられます。</span><button class="linkbtn" id="reset">条件をリセット</button></div>
+      <div class="hero-art" aria-hidden="true">
+        <div id="hero-wall" class="hero-scene hero-wall" hidden></div>
+        <div class="hero-scene hero-bear" id="hero-bear">
+          <svg viewBox="0 0 480 400" fill="none">
+            <defs>
+              <radialGradient id="bear-sky" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#e3f6fd"/><stop offset=".7" stop-color="#c7ecfa" stop-opacity=".55"/><stop offset="1" stop-color="#c7ecfa" stop-opacity="0"/></radialGradient>
+              <linearGradient id="bear-fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e8f4fa"/></linearGradient>
+              <linearGradient id="bear-ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4fbfe"/><stop offset="1" stop-color="#cdeefb"/></linearGradient>
+            </defs>
+            <circle cx="240" cy="190" r="190" fill="url(#bear-sky)"/>
+            <circle cx="240" cy="190" r="165" stroke="#9fc3d4" stroke-opacity=".5"/>
+            <!-- floating KPI cards -->
+            <g class="bob">
+              <rect x="44" y="70" width="118" height="64" rx="12" fill="#11567f"/>
+              <text x="58" y="94" fill="#9fd6ec" font-size="9" letter-spacing="1.5" font-family="sans-serif">LIFT · 豆腐×鍋つゆ</text>
+              <text x="58" y="122" fill="#fff" font-size="24" font-weight="800" font-family="sans-serif">3.52</text>
+            </g>
+            <g class="bob b">
+              <rect x="350" y="64" width="96" height="76" rx="12" fill="#fff" stroke="#a1d9ed"/>
+              <rect x="364" y="108" width="10" height="20" rx="2" fill="#29b5e8"/>
+              <rect x="380" y="96" width="10" height="32" rx="2" fill="#29b5e8"/>
+              <rect x="396" y="86" width="10" height="42" rx="2" fill="#11567f"/>
+              <rect x="412" y="100" width="10" height="28" rx="2" fill="#7fd3f3"/>
+              <text x="364" y="80" fill="#11567f" font-size="9" font-weight="700" letter-spacing="1" font-family="sans-serif">ABC</text>
+            </g>
+            <!-- ice floe -->
+            <path d="M62 330 L128 304 L300 296 L414 312 L432 334 L382 350 L122 354 Z" fill="url(#bear-ice)" stroke="#a9dcf0"/>
+            <path d="M62 330 L122 354 L382 350 L432 334 L432 346 L382 364 L122 368 L62 344 Z" fill="#b6e2f5"/>
+            <path d="M40 382 q30 -8 60 0 t60 0 M300 384 q30 -8 60 0 t60 0" stroke="#9fd0e6" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+            <!-- bear -->
+            <g class="bear">
+              <ellipse cx="236" cy="312" rx="118" ry="10" fill="#0b3a5b" opacity=".08"/>
+              <ellipse cx="226" cy="248" rx="92" ry="72" fill="url(#bear-fur)" stroke="#cfe6f1" stroke-width="2"/>
+              <ellipse cx="166" cy="300" rx="36" ry="17" fill="#fff" stroke="#cfe6f1" stroke-width="2"/>
+              <ellipse cx="282" cy="302" rx="36" ry="17" fill="#fff" stroke="#cfe6f1" stroke-width="2"/>
+              <g fill="#d7ecf5"><circle cx="150" cy="300" r="4"/><circle cx="160" cy="294" r="4"/><circle cx="172" cy="294" r="4"/><circle cx="296" cy="302" r="4"/><circle cx="286" cy="296" r="4"/><circle cx="274" cy="296" r="4"/></g>
+              <!-- scarf -->
+              <path d="M240 196 q52 -14 98 8 l-6 18 q-46 -20 -88 -6 z" fill="#29b5e8"/>
+              <path d="M318 212 l16 44 l-18 4 l-12 -42 z" fill="#1590c4"/>
+              <!-- head -->
+              <g class="head">
+                <circle cx="300" cy="160" r="50" fill="url(#bear-fur)" stroke="#cfe6f1" stroke-width="2"/>
+                <circle cx="268" cy="120" r="14" fill="#fff" stroke="#cfe6f1" stroke-width="2"/><circle cx="268" cy="121" r="6.5" fill="#e3f2f9"/>
+                <circle cx="330" cy="116" r="14" fill="#fff" stroke="#cfe6f1" stroke-width="2"/><circle cx="330" cy="117" r="6.5" fill="#e3f2f9"/>
+                <ellipse cx="324" cy="180" rx="26" ry="18" fill="#f7fcfe" stroke="#d8edf6"/>
+                <ellipse cx="340" cy="173" rx="7.5" ry="5.5" fill="#12324a"/>
+                <path d="M340 179 v6 m0 0 q-6 6 -12 2 m12 -2 q6 6 12 2" stroke="#12324a" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <g class="eyes" fill="#12324a"><circle cx="294" cy="152" r="5"/><circle cx="322" cy="148" r="5"/></g>
+                <circle cx="295.5" cy="150.5" r="1.6" fill="#fff"/><circle cx="323.5" cy="146.5" r="1.6" fill="#fff"/>
+                <ellipse cx="282" cy="172" rx="8" ry="5" fill="#ffc9d6" opacity=".55"/>
+              </g>
+              <!-- tablet with a chart, held in both paws -->
+              <g transform="rotate(-6 224 232)">
+                <rect x="172" y="200" width="104" height="70" rx="10" fill="#11567f"/>
+                <rect x="180" y="208" width="88" height="54" rx="6" fill="#0b3a5b"/>
+                <rect x="188" y="238" width="10" height="18" rx="2" fill="#29b5e8"/>
+                <rect x="204" y="228" width="10" height="28" rx="2" fill="#29b5e8"/>
+                <rect x="220" y="220" width="10" height="36" rx="2" fill="#7fe0ff"/>
+                <rect x="236" y="230" width="10" height="26" rx="2" fill="#29b5e8"/>
+                <rect x="252" y="214" width="10" height="42" rx="2" fill="#b9f3e4"/>
+                <polyline points="193,234 209,224 225,214 241,222 257,208" stroke="#ffd27a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <ellipse cx="176" cy="244" rx="16" ry="13" fill="#fff" stroke="#cfe6f1" stroke-width="2"/>
+              <ellipse cx="276" cy="236" rx="16" ry="13" fill="#fff" stroke="#cfe6f1" stroke-width="2"/>
+            </g>
+            <!-- snowflakes -->
+            <g class="flakes" stroke="#8fcde6" stroke-width="2" stroke-linecap="round">
+              <g class="flake f1" transform="translate(110 40)"><path d="M0 -7v14M-6 -3.5l12 7M-6 3.5l12 -7"/></g>
+              <g class="flake f2" transform="translate(200 24)"><path d="M0 -5v10M-4.3 -2.5l8.6 5M-4.3 2.5l8.6 -5"/></g>
+              <g class="flake f3" transform="translate(408 180)"><path d="M0 -6v12M-5.2 -3l10.4 6M-5.2 3l10.4 -6"/></g>
+              <g class="flake f4" transform="translate(70 200)"><path d="M0 -5v10M-4.3 -2.5l8.6 5M-4.3 2.5l8.6 -5"/></g>
+              <g class="flake f5" transform="translate(430 250)"><path d="M0 -4v8M-3.5 -2l7 4M-3.5 2l7 -4"/></g>
+            </g>
+          </svg>
+          <span class="art-caption">データの海に、最初の一歩を。</span>
+        </div>
+        <div class="hero-scene hero-fallback" id="hero-fallback">
+          <div class="art-grid"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="pack-stack stack-back"></div><div class="pack-stack stack-middle"></div>
+          <div class="pack-stack stack-front"><span class="art-label">YOUR NEXT IDEA / 001</span><span class="art-hex"></span><strong>ひとつの<br>アイデアから、<br><em>広がる可能性。</em></strong><div class="art-divider"></div><span class="art-bottom">SEE <i>→</i> TRY <i>→</i> DEPLOY</span></div>
+          <span class="art-caption">業務の問いから、動くソリューションへ</span>
+        </div>
+      </div>
+      <button type="button" id="wall-pause" class="wall-pause" aria-pressed="false" hidden>アニメーションを停止</button>
+    </section>
+    <section class="problem-band" aria-label="Snow Packs について"><div class="wrap problem-inner"><span class="eyebrow">A BETTER STARTING POINT</span><p>業界に共通する課題から、自社の可能性を探す。<br><strong>データを、より良い意思決定につなげる実践的な方法を体験できます。</strong></p></div></section>
+    <section class="section wrap" id="experience" aria-labelledby="how-title">
+      <div class="section-heading"><div><p class="eyebrow">THE PACK EXPERIENCE</p><h2 id="how-title">見て、試して、自分のものに。</h2></div><p>全体像の把握から、自社データでの PoC まで。</p></div>
+      <div class="steps-grid">
+        <article class="step"><span class="step-number">01 / SEE</span><h3>何が変わるかを見る。</h3><p>リスクの発見、傾向の把握、意思決定の改善にどう役立つかを確認し、自社のどこに合うかを判断します。</p></article>
+        <article class="step"><span class="step-number">02 / TRY</span><h3>サンプルデータで試す。</h3><p>自社のデータをつながずに、ワークフローを確認できます。ブラウザで動く例から、Snowflake の機能がどう支えているかを体験します。</p></article>
+        <article class="step"><span class="step-number">03 / DEPLOY</span><h3>自社向けに仕上げる。</h3><p>サンプルコードと手順から始め、開発環境に自社データを接続します。Cortex Code で、自社の問いと業務に合わせて調整します。</p></article>
+      </div>
+      <p class="section-note">公開しているサンプルには、それぞれ前提条件と制約があります。手元で動かすものもあるため、自社データを接続する前に権限とコストを確認してください。</p>
+    </section>
+    <section class="catalog-section" id="catalog" aria-labelledby="catalog-title">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="eyebrow">THE COLLECTION</p><h2 id="catalog-title">次の出発点を見つける。</h2></div><span class="collection-label">目的・業種・業務から探す</span></div>
+        <div class="outcomes" role="group" aria-labelledby="outcomes-title">
+          <h3 id="outcomes-title" class="outcomes-title">目的から選ぶ</h3>
+          <div id="outcome-tiles" class="outcome-tiles"></div>
+        </div>
+        <div class="catalog-controls">
+          <label for="search">パックを検索</label>
+          <div class="search-row"><input id="search" type="search" placeholder="例：バスケット分析、PB、Cortex Analyst" autocomplete="off" aria-describedby="filter-help"><div id="filters" class="filter-selects"></div></div>
+          <div class="filter-footer"><p id="filter-help" class="filter-help">タイトル・目的・機能タグを検索します。条件は組み合わせられます。</p><div class="filter-actions"><button class="reset-button" id="copy-view" type="button">この表示のリンクをコピー</button><button class="reset-button" id="reset-filters" type="button">条件をリセット</button></div></div>
+        </div>
+        <p id="results-status" class="results-status" role="status" aria-live="polite" aria-atomic="true">カタログを読み込んでいます…</p>
+        <div id="load-error" class="message-box" role="alert" hidden><h3>カタログを読み込めませんでした。</h3><p>接続を確認して、もう一度お試しください。</p><button id="retry-load" type="button" class="button secondary">再読み込み</button></div>
+        <noscript><p class="message-box">カタログの表示・検索には JavaScript を有効にしてください。</p></noscript>
+        <div id="empty-state" class="message-box empty-state" hidden><span class="empty-symbol" aria-hidden="true">⌕</span><h3>この条件に合うパックはまだありません。</h3><p>検索語を広げるか、条件をリセットしてください。</p><button id="reset-empty" type="button" class="button secondary">すべて表示</button></div>
+        <div id="pack-grid" class="pack-grid"></div>
+        <section id="contributors" class="contributors" aria-labelledby="contributors-title" hidden><h3 id="contributors-title">作った人</h3><p>公開中のパックの担当者です。</p><ul></ul></section>
+        <p class="catalog-note">ここにある例は出発点で、そのまま本番で使えるものではありません。各パックの手順と注意事項を確認してください。</p>
+      </div>
+    </section>
+  </main>
+  <dialog id="pack-dialog" class="pack-drawer" aria-labelledby="drawer-title">
+    <div class="drawer-inner">
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="詳細を閉じる">×</button>
+      <div id="drawer-content"></div>
     </div>
-    <div class="count" id="count"></div>
-    <div class="grid" id="grid"></div>
-    <div class="empty" id="empty" hidden>条件に合うパックはありません。</div>
-  </section>
-</div>
-
-<footer id="notes"><div class="wrap">
-  <p>Snow Packs Japan は、説明用に作成した非公式のサンプル集で、Snowflake の公式製品ではなく、Snowflake Support の対象外です。顧客の実データは含まず、すべて合成データまたは公開データを使用しています。本番利用の前に、必ず確認とテストを行ってください。</p>
-  <p>AI が生成する出力には誤りが含まれる場合があります。パックの実行には、お客様のアカウントで Snowflake のクレジットとストレージが消費されます。法務・規制・コンプライアンス・財務上の助言ではありません。</p>
-  <p>Snowflake、Cortex、Snowpark、Streamlit は Snowflake Inc. の商標です。その他の名称は架空のもの、または各所有者に帰属します。サイト構成は <a href="https://sfc-gh-ooral.github.io/snow-packs/">Snow Packs</a>（Apache 2.0）を参考にしています。</p>
-</div></footer>
-<script src="app.js"></script>
+  </dialog>
+  <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
+  <footer class="site-footer" id="notes"><div class="wrap footer-inner"><div><a href="#" class="wordmark"><span class="mark" aria-hidden="true"></span>Snow Packs<span class="wordmark-note">JAPAN</span></a>
+    <p class="disclaimer">Snow Packs Japan は説明用に作成した非公式のサンプル集で、Snowflake の公式製品ではなく、Snowflake サポートの対象外です。顧客の実データは含まず、すべて合成データまたは公開データを使っています。本番で使う前に、必ず確認とテストを行ってください。</p>
+    <p class="disclaimer">法務・規制・コンプライアンス・財務上の助言ではありません。AI の出力には誤りが含まれる場合があるため、使う前に確認してください。パックを自社のアカウントで動かすと、Snowflake のクレジットとストレージが消費されます。</p>
+    <p class="disclaimer">Snowflake、Cortex、Snowpark、Streamlit は Snowflake Inc. の商標です。その他の名称は架空のもの、または各所有者に帰属します。サイトの構成は <a href="https://sfc-gh-ooral.github.io/snow-packs/">Snow Packs</a>（Apache 2.0）を参考にしています。</p></div>
+    <div class="footer-meta"><span>各パックのライセンスはリポジトリを参照</span><span>サイト更新 <time datetime="2026-12-04">2026年12月4日</time></span></div></div></footer>
 </body>
 </html>

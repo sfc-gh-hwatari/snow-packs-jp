@@ -1,0 +1,28 @@
+[
+  {
+    "id": "shelfsight-retail-analytics",
+    "title": "ShelfSight：ID-POS 分析",
+    "summary": "スーパーの会員 ID 付き POS データを、ABC分析・顧客属性・トレンド・バスケット分析・ブランドのプロファイリングとスイッチングで深掘りします。共通の分析条件で、売れ筋から PB の効果までを同じ定義で確かめられ、日本語の質問にも答えます。",
+    "industry": "小売",
+    "function": "マーチャンダイジング",
+    "outcome": "analyze",
+    "features": ["Semantic Views", "Cortex Analyst", "Cortex Agents"],
+    "featuresNote": "サンプルモードはブラウザだけで動きます。Snowflake 上で動く Live モードは準備中です。",
+    "tags": ["ID-POS", "POS", "スーパー", "リテール", "ABC分析", "パレート", "バスケット分析", "併売", "リフト", "ブランドスイッチング", "PB", "プライベートブランド", "会員", "顧客属性", "トレンド", "自然言語", "Ask"],
+    "setup": "local",
+    "images": [
+      { "src": "assets/packs/shelfsight-retail-analytics-1.jpg", "alt": "概況：最新月の売上・レシート数・客単価などの KPI と24か月の推移、部門別の構成（合成データ）" },
+      { "src": "assets/packs/shelfsight-retail-analytics-2.jpg", "alt": "ABC分析：上位50商品のパレート図を A・B・C ランクで色分けし、累積構成比を重ねて表示" },
+      { "src": "assets/packs/shelfsight-retail-analytics-3.jpg", "alt": "顧客属性：会員の男女×年代の構成比と、購入者数・リピート率・1人あたり購入額" },
+      { "src": "assets/packs/shelfsight-retail-analytics-4.jpg", "alt": "バスケット分析：豆腐と一緒に買われる鍋つゆ・白菜などをリフト順に並べ、支持度と信頼度も表示" },
+      { "src": "assets/packs/shelfsight-retail-analytics-5.jpg", "alt": "ブランド プロファイリング：PB ヨーグルトの購入者を、カテゴリ購入者と比べた年代・ランク別の指数で表示" },
+      { "src": "assets/packs/shelfsight-retail-analytics-6.jpg", "alt": "ブランド スイッチング：PB 発売前後で主購入ブランドがどう移ったかをフロー図とマトリクスで表示" },
+      { "src": "assets/packs/shelfsight-retail-analytics-7.jpg", "alt": "Ask ShelfSight：日本語の質問に要約・グラフ・表・SQL で回答（サンプル回答であることを明示）" }
+    ],
+    "pagesUrl": "https://sfc-gh-hwatari.github.io/sfguide-shelfsight-retail-analytics/",
+    "demoUrl": "https://sfc-gh-hwatari.github.io/sfguide-shelfsight-retail-analytics/try/",
+    "repoUrl": "https://github.com/sfc-gh-hwatari/sfguide-shelfsight-retail-analytics",
+    "author": "Hiroki Watari",
+    "updated": "2026-12"
+  }
+]
