@@ -137,5 +137,73 @@
     "sourceUrl": "https://github.com/sfc-gh-hwatari/sfguide-lumenswell-activation-hub",
     "author": "Tsubasa Kanno",
     "updated": "2026-12"
+  },
+  {
+    "id": "hr-intelligence",
+    "title": "HR Intelligence：人事評価・離職予測・配置",
+    "summary": "上長の評価入力から、人事の横断確認、評価調整会議、離職予測、異動シナリオと玉突き人事の承認・確定までを 1 つの人事アプリにした例です。AI が評価コメントを 5 軸で採点し、離職リスクの要因を SHAP で示し、空いたポストの後任をマッチ度で比べます。",
+    "industry": "業種共通",
+    "function": "人事・タレントマネジメント",
+    "outcome": "efficiency",
+    "features": [
+      "Snowflake Postgres",
+      "Snowflake ML",
+      "Cortex AI Functions",
+      "Cortex Agents",
+      "App Runtime"
+    ],
+    "featuresNote": "サンプル版はブラウザだけで動きます（DB はブラウザ内の Postgres、AI の出力はサンプル応答）。Snowflake 上で動く Live 版は、元のデモのリポジトリにあります。",
+    "tags": [
+      "人事",
+      "HR",
+      "評価",
+      "人事評価",
+      "評価調整会議",
+      "離職予測",
+      "リテンション",
+      "SHAP",
+      "XGBoost",
+      "異動",
+      "配置",
+      "玉突き人事",
+      "タレントマネジメント",
+      "1on1",
+      "マスキング",
+      "Snowflake Postgres",
+      "App Runtime"
+    ],
+    "setup": "local",
+    "images": [
+      {
+        "src": "assets/packs/hr-intelligence-1.jpg",
+        "alt": "ダッシュボード：本部の社員数・男女比・平均勤続年数・離職リスク、部門別人員と評価分布（合成データ）"
+      },
+      {
+        "src": "assets/packs/hr-intelligence-2.jpg",
+        "alt": "マイチーム評価：課長が書いたコメントを AI が 5 軸で採点し、等級の期待水準と比べる（サンプル採点であることを明示）"
+      },
+      {
+        "src": "assets/packs/hr-intelligence-3.jpg",
+        "alt": "評価横断レビュー：本部の 242 名を AI で一括採点し、期待比・推奨グレードの順に並べる"
+      },
+      {
+        "src": "assets/packs/hr-intelligence-4.jpg",
+        "alt": "離職予測：リスク 99.6% の社員の SHAP 要因と、要因に合わせたリテンション施策の案"
+      },
+      {
+        "src": "assets/packs/hr-intelligence-5.jpg",
+        "alt": "異動ダッシュボード：在籍人数・空席・離職リスクの分布、等級別人員構成、最近の異動と昇格"
+      },
+      {
+        "src": "assets/packs/hr-intelligence-6.jpg",
+        "alt": "AI エージェント：部署ごとの社員数の質問に、生成 SQL と結果の表で回答（サンプル回答であることを明示）"
+      }
+    ],
+    "pagesUrl": "https://sfc-gh-hwatari.github.io/sfguide-hr-intelligence/",
+    "demoUrl": "https://sfc-gh-hwatari.github.io/sfguide-hr-intelligence/try/",
+    "repoUrl": "https://github.com/Snowflake-Labs/sf-samples-jp/tree/main/demo/hr-talent-management",
+    "sourceUrl": "https://github.com/sfc-gh-hwatari/sfguide-hr-intelligence",
+    "author": "Ryu Yoshida",
+    "updated": "2026-12"
   }
 ]
