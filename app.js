@@ -1,5 +1,6 @@
 // Snow Packs Japan catalog. Renders packs.json into cards, a details drawer, and a hero that
-// crossfades between an app running on App Runtime, a screenshot wall, and a polar bear.
+// crossfades between an app running on App Runtime, the polar bear acting out a Serverless app, and a
+// screenshot wall.
 // Structure adapted from Snow Packs (https://sfc-gh-ooral.github.io/snow-packs/, Apache 2.0).
 (() => {
   const search = document.querySelector("#search");
@@ -98,11 +99,11 @@
     return data;
   }
 
-  // ---------- Hero: app on App Runtime -> screenshot wall -> polar bear, slow crossfades ----------
+  // ---------- Hero: app on App Runtime -> polar bear (Serverless) -> screenshot wall, slow crossfades ----------
 
-  const SCENE_MS = { runtime: 12000, wall: 14000, bear: 8000 };
+  const SCENE_MS = { runtime: 12000, bear: 14500, wall: 14000 };
   const FIRST_MS = 12000;
-  const ORDER = ["runtime", "wall", "bear"];
+  const ORDER = ["runtime", "bear", "wall"];
   const APP_MS = 3000;
 
   // The app window of the first scene shows the packs whose Live version runs on App Runtime
@@ -134,6 +135,32 @@
     return () => show(at + 1);
   }
 
+  // The polar bear acts out one idle cycle of a Serverless app each time its scene shows (after the
+  // Snowflake docs page "Serverless compute"): asleep at zero -> a request arrives -> it wakes up while
+  // the app starts -> serving -> drowsy while the idle timer fills -> asleep again. CSS draws each state;
+  // this only steps data-state, and holds while the hero is paused or the tab is hidden.
+  function buildBear(art) {
+    const bear = document.querySelector("#hero-bear");
+    const STEPS = [["asleep", 2600], ["knock", 900], ["waking", 1500], ["serving", 4200], ["idle", 3700], ["asleep", 0]];
+    let run = 0;
+    const live = id => id === run && art.dataset.scene === "bear";
+    const wait = async (id, ms) => {
+      while (ms > 0) {
+        await new Promise(resolve => setTimeout(resolve, 100));
+        if (!live(id)) return false;
+        if (!art.classList.contains("wall-paused") && !document.hidden) ms -= 100;
+      }
+      return true;
+    };
+    return async () => {
+      const id = ++run;
+      for (const [state, ms] of STEPS) {
+        bear.dataset.state = state;
+        if (!await wait(id, ms)) return;
+      }
+    };
+  }
+
   function buildHero() {
     const wall = document.querySelector("#hero-wall");
     const art = wall.parentElement;
@@ -159,11 +186,13 @@
     wall.hidden = false;
     art.classList.add("has-wall");
     art.dataset.scene = "runtime";
+    const playBear = buildBear(art);
     const pause = document.querySelector("#wall-pause");
     let timer;
     const next = () => {
       const scene = ORDER[(ORDER.indexOf(art.dataset.scene) + 1) % ORDER.length];
       art.dataset.scene = scene;
+      if (scene === "bear") playBear();
       timer = setTimeout(next, SCENE_MS[scene]);
     };
     timer = setTimeout(next, FIRST_MS);

@@ -54,7 +54,7 @@ h1 { font-size: clamp(3.4rem, 6.7vw, 5.6rem); margin-bottom: 20px; letter-spacin
 .hero-art { height: 430px; position: relative; background: radial-gradient(ellipse, var(--hero-tint) 10%, transparent 69%); }
 .hero-art.has-wall { overflow: hidden; border-radius: 18px; }
 .hero-scene { position: absolute; inset: 0; transition: opacity 2.4s ease; }
-/* app.js cycles: app on App Runtime -> screenshot wall -> polar bear, with a slow crossfade. */
+/* app.js cycles: app on App Runtime -> polar bear (Serverless) -> screenshot wall, with a slow crossfade. */
 .hero-art.has-wall .hero-scene { opacity: 0; pointer-events: none; }
 .hero-art.has-wall[data-scene="runtime"] .hero-runtime,
 .hero-art.has-wall[data-scene="wall"] .hero-wall,
@@ -105,18 +105,65 @@ h1 { font-size: clamp(3.4rem, 6.7vw, 5.6rem); margin-bottom: 20px; letter-spacin
 @keyframes wall-down { from { transform: translateY(calc(-50% - 8px)); } to { transform: translateY(0); } }
 .wall-pause { position: absolute; right: 0; bottom: 36px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--muted); font-size: .75rem; }
 
-/* polar bear scene */
+/* polar bear scene: the Snowflake polar bear shows a Serverless app's idle cycle. app.js steps
+   data-state on #hero-bear: asleep (zero) -> knock (a request arrives) -> waking (the app starts)
+   -> serving -> idle (the idle timer fills) -> asleep. */
 .hero-bear svg { width: 100%; height: 100%; }
 .hero-bear .bob { animation: bob 6s ease-in-out infinite; }
 .hero-bear .bob.b { animation-delay: -3s; }
-.hero-bear .head { transform-origin: 300px 200px; animation: nod 7s ease-in-out infinite; }
-.hero-bear .eyes { transform-origin: 308px 150px; animation: blink 5s infinite; }
 .hero-bear .flake { animation: drift 9s linear infinite; }
 .hero-bear .f2 { animation-delay: -2s; } .hero-bear .f3 { animation-delay: -4s; } .hero-bear .f4 { animation-delay: -6s; } .hero-bear .f5 { animation-delay: -7.5s; }
+.hero-bear .head { transform-origin: 236px 200px; transition: transform .9s ease; }
+.hero-bear .st, .hero-bear .n1, .hero-bear .eyes-half, .hero-bear .eyes-closed, .hero-bear .mouth-yawn { display: none; }
+.hero-bear .tip { color: #9cc6da; transition: color .6s; }
+.hero-bear .screen { transition: fill .6s; }
+.hero-bear .chart { opacity: 0; transition: opacity .6s; }
+.hero-bear .run-dot { fill: #e8a33d; }
+.hero-bear .tbar { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); transition: transform .4s ease; }
+.hero-bear .req { opacity: 0; }
+.hero-bear .zzz { opacity: 0; transition: opacity .5s; }
+/* asleep / knock: eyes closed, head down, Zzz, screen off */
+.hero-bear[data-state="asleep"] .st-asleep, .hero-bear[data-state="knock"] .st-asleep { display: block; }
+.hero-bear[data-state="asleep"] .eyes-open, .hero-bear[data-state="knock"] .eyes-open { display: none; }
+.hero-bear[data-state="asleep"] .eyes-closed, .hero-bear[data-state="knock"] .eyes-closed { display: block; }
+.hero-bear[data-state="asleep"] .head, .hero-bear[data-state="knock"] .head { transform: rotate(7deg) translateY(5px); }
+.hero-bear[data-state="asleep"] .zzz, .hero-bear[data-state="knock"] .zzz { opacity: 1; }
+.hero-bear .z { animation: zfloat 2.4s ease-in-out infinite; }
+.hero-bear .z2 { animation-delay: .4s; } .hero-bear .z3 { animation-delay: .8s; }
+.hero-bear[data-state="knock"] .r1 { animation: req-fly .9s ease-in forwards; }
+/* waking: eyes open, antennae light up, the screen powers on, the request waits */
+.hero-bear[data-state="waking"] .st-waking { display: block; }
+.hero-bear[data-state="waking"] .tip, .hero-bear[data-state="serving"] .tip { color: #29b5e8; filter: drop-shadow(0 0 5px rgba(41, 181, 232, .75)); }
+.hero-bear[data-state="waking"] .tip { animation: tip-blink .5s ease-in-out 3; }
+.hero-bear[data-state="waking"] .screen { fill: #1c5f86; }
+.hero-bear[data-state="waking"] .chart { opacity: .35; }
+/* serving: requests come and go, the chart shows */
+.hero-bear[data-state="serving"] .st-serving { display: block; }
+.hero-bear[data-state="serving"] .chart, .hero-bear[data-state="idle"] .chart { opacity: 1; }
+.hero-bear[data-state="serving"] .r1 { animation: req-fly 1.4s ease-in infinite; }
+.hero-bear[data-state="serving"] .r2 { animation: req-fly 1.4s ease-in .45s infinite; }
+.hero-bear[data-state="serving"] .r3 { animation: req-fly 1.4s ease-in .9s infinite; }
+.hero-bear[data-state="serving"] .head { animation: bob-head 1.4s ease-in-out infinite; }
+/* idle: no requests, the timer fills, the bear gets drowsy and yawns */
+.hero-bear[data-state="idle"] .st-idle { display: block; }
+.hero-bear[data-state="idle"] .eyes-open { display: none; }
+.hero-bear[data-state="idle"] .eyes-half, .hero-bear[data-state="idle"] .mouth-yawn { display: block; }
+.hero-bear[data-state="idle"] .mouth-smile { display: none; }
+.hero-bear[data-state="idle"] .head { animation: drowse 3.6s ease-in-out forwards; }
+.hero-bear[data-state="idle"] .tbar { transform: scaleX(1); transition: transform 3.6s linear; }
+.hero-bear[data-state="idle"] .chart { opacity: .55; }
+/* one instance runs while waking up, serving and idle */
+.hero-bear:is([data-state="serving"], [data-state="idle"]) .n0 { display: none; }
+.hero-bear:is([data-state="serving"], [data-state="idle"]) .n1 { display: block; }
+.hero-bear:is([data-state="serving"], [data-state="idle"]) .run-dot { fill: #3ddc97; }
+.hero-art.wall-paused .hero-bear, .hero-art.wall-paused .hero-bear * { animation-play-state: paused !important; }
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-@keyframes nod { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-4deg); } }
-@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
 @keyframes drift { from { translate: 0 -20px; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { translate: -14px 120px; opacity: 0; } }
+@keyframes zfloat { 0%, 100% { transform: translateY(0); opacity: .45; } 50% { transform: translateY(-6px); opacity: 1; } }
+@keyframes req-fly { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translate(148px, 10px); opacity: 0; } }
+@keyframes tip-blink { 50% { color: #ffffff; } }
+@keyframes bob-head { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-3deg); } }
+@keyframes drowse { 0% { transform: rotate(0); } 40% { transform: rotate(4deg) translateY(2px); } 55% { transform: rotate(1deg); } 100% { transform: rotate(6deg) translateY(4px); } }
 
 /* sections */
 .problem-band { background: var(--surface); border-block: 1px solid var(--line); }
