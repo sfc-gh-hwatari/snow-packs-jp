@@ -80,7 +80,8 @@
       "ML Functions",
       "Cortex Search",
       "Cortex Agents",
-      "Semantic Views"
+      "Semantic Views",
+      "App Runtime"
     ],
     "featuresNote": "サンプル版はブラウザだけで動き、Braze には接続しません。Snowflake 上で動く Live 版は、元のデモのリポジトリ（Snowflake 社員のみ）にあります。",
     "tags": [

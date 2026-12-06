@@ -5,34 +5,54 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#11567f">
-  <meta name="description" content="日本のお客様の業務に近い題材で、Snowflake の活用イメージを動くサンプルで確認できるデモ集です。合成データで、ブラウザからすぐに試せます。">
-  <title>Snow Packs Japan | 業界のアイデアを、動くサンプルで</title>
+  <meta name="description" content="Snowflake App Runtime で動く業務アプリのユースケースを、日本の業務に近い題材と動くサンプルで紹介するカタログです。合成データで、ブラウザからすぐに試せます。">
+  <title>Snow Packs Japan | Snowflake App Runtime ユースケースカタログ</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://sfc-gh-hwatari.github.io/snow-packs-jp/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Snow Packs Japan | 業界のアイデアを、動くサンプルで">
-  <meta property="og:description" content="日本のお客様の業務に近い題材を、動くサンプルで。見て、試して、自分のものに。">
-  <meta property="og:image" content="https://sfc-gh-hwatari.github.io/snow-packs-jp/assets/packs/shelfsight-retail-analytics-1.jpg">
+  <meta property="og:title" content="Snow Packs Japan | Snowflake App Runtime ユースケースカタログ">
+  <meta property="og:description" content="Snowflake の中で動く業務アプリを、動くサンプルで選ぶ。見て、試して、自社のアカウントへ。">
+  <meta property="og:image" content="https://sfc-gh-hwatari.github.io/snow-packs-jp/assets/packs/hr-intelligence-1.jpg">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">本文へスキップ</a>
   <header class="site-header wrap">
-    <a class="wordmark" href="#" aria-label="Snow Packs Japan ホーム"><span class="mark" aria-hidden="true"></span>Snow Packs<span class="wordmark-note">JAPAN EDITION</span></a>
-    <nav aria-label="ページ内リンク"><a href="#experience">体験の流れ</a><a href="#catalog">カタログ</a><a href="#notes">注意事項</a></nav>
+    <a class="wordmark" href="#" aria-label="Snow Packs Japan ホーム"><span class="mark" aria-hidden="true"></span>Snow Packs<span class="wordmark-note">APP RUNTIME · JAPAN</span></a>
+    <nav aria-label="ページ内リンク"><a href="#why" class="nav-optional">App Runtime とは</a><a href="#experience">体験の流れ</a><a href="#catalog">カタログ</a><a href="#notes">注意事項</a></nav>
   </header>
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>SNOWFLAKE で、できることを体験する</p>
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>SNOWFLAKE APP RUNTIME · JAPAN EDITION</p>
         <h1 id="hero-title">Snow Packs<span class="hero-period">.</span></h1>
-        <p class="hero-subtitle">Japan Edition</p>
-        <p class="hero-tagline">業界のアイデアを、<br><span>自社の最初の一歩に。</span></p>
-        <p class="hero-description">日本のお客様の業務に近い題材を、動くサンプルで体験できます。課題の見つけ方から、AI による分析・活用の進め方まで。自社に合うアイデアを見つけてください。</p>
-        <div class="actions"><a class="button primary" href="#catalog">パックを探す <span aria-hidden="true">↓</span></a></div>
+        <p class="hero-subtitle">App Runtime ユースケースカタログ</p>
+        <p class="hero-tagline">Snowflake の中で動く業務アプリを、<br><span>動くサンプルで選ぶ。</span></p>
+        <p class="hero-description">Snowflake App Runtime は、Next.js などのフルスタック Web アプリを、データのすぐ隣（Snowflake の中）にそのままデプロイできる仕組みです。インフラの構築も認証の実装も要らず、SSO とガバナンスを引き継いだまま公開できます。日本の業務に近い題材のアプリを、まずブラウザだけで動くサンプル版で試してください。</p>
+        <div class="actions"><a class="button primary" href="#catalog">ユースケースを探す <span aria-hidden="true">↓</span></a><a class="button secondary" href="https://zenn.dev/snowflakejp/articles/9e5b8fa393ccd8" target="_blank" rel="noopener noreferrer" aria-label="Snowflake App Runtime 入門（Snowflake Japan の Zenn、新しいタブで開く）">App Runtime 入門を読む <span aria-hidden="true">↗</span></a></div>
       </div>
       <div class="hero-art" aria-hidden="true">
+        <div class="hero-scene hero-runtime">
+          <div class="rt-account">
+            <div class="rt-account-head">
+              <span class="rt-account-label"><svg viewBox="0 0 24 24"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/></svg>YOUR SNOWFLAKE ACCOUNT</span>
+              <span class="rt-guard"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg>SSO・ガバナンスを引き継ぐ</span>
+            </div>
+            <div class="rt-window">
+              <div class="rt-chrome"><i></i><i></i><i></i><span class="rt-url"><svg viewBox="0 0 24 24"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg><span class="rt-host">Snowflake App Runtime</span><span class="rt-sep">/</span><b id="rt-app">HR Intelligence</b></span></div>
+              <div class="rt-screen" id="rt-screen"><img class="is-on" src="assets/packs/hr-intelligence-1.jpg" alt="" width="960" height="600"></div>
+              <span class="rt-tag" id="rt-tag">業種共通 · 人事・タレントマネジメント</span>
+            </div>
+            <div class="rt-flow">
+              <span class="rt-node"><svg viewBox="0 0 24 24"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>データ</span>
+              <span class="rt-link"></span>
+              <span class="rt-node rt-core"><svg viewBox="0 0 24 24"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7zM8.5 9.5l3.5-2 3.5 2v5l-3.5 2-3.5-2z"/></svg>App Runtime</span>
+              <span class="rt-link"></span>
+              <span class="rt-node"><svg viewBox="0 0 24 24"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20a6 6 0 0 1 12 0M16 11a3 3 0 1 0 0-6M16 14a6 6 0 0 1 6 6"/></svg>社員（SSO）</span>
+            </div>
+          </div>
+        </div>
         <div id="hero-wall" class="hero-scene hero-wall" hidden></div>
         <div class="hero-scene hero-bear" id="hero-bear">
           <svg viewBox="0 0 480 400" fill="none">
@@ -106,30 +126,33 @@
               <g class="flake f5" transform="translate(430 250)"><path d="M0 -4v8M-3.5 -2l7 4M-3.5 2l7 -4"/></g>
             </g>
           </svg>
-          <span class="art-caption">データの海に、最初の一歩を。</span>
-        </div>
-        <div class="hero-scene hero-fallback" id="hero-fallback">
-          <div class="art-grid"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-          <div class="pack-stack stack-back"></div><div class="pack-stack stack-middle"></div>
-          <div class="pack-stack stack-front"><span class="art-label">YOUR NEXT IDEA / 001</span><span class="art-hex"></span><strong>ひとつの<br>アイデアから、<br><em>広がる可能性。</em></strong><div class="art-divider"></div><span class="art-bottom">SEE <i>→</i> TRY <i>→</i> DEPLOY</span></div>
-          <span class="art-caption">業務の問いから、動くソリューションへ</span>
+          <span class="art-caption">データのそばで、アプリを動かそう。</span>
         </div>
       </div>
       <button type="button" id="wall-pause" class="wall-pause" aria-pressed="false" hidden>アニメーションを停止</button>
     </section>
-    <section class="problem-band" aria-label="Snow Packs について"><div class="wrap problem-inner"><span class="eyebrow">A BETTER STARTING POINT</span><p>業界に共通する課題から、自社の可能性を探す。<br><strong>データを、より良い意思決定につなげる実践的な方法を体験できます。</strong></p></div></section>
+    <section class="problem-band" id="why" aria-labelledby="why-title">
+      <div class="wrap why-inner">
+        <p class="eyebrow" id="why-title">WHY APP RUNTIME</p>
+        <ul class="why-grid">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><strong>データを動かさない</strong><span>同じ Snowflake の中のデータに直接アクセスします。データのコピーも外部 API 層も要りません。</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg><strong>SSO とガバナンスを引き継ぐ</strong><span>Snowflake のセキュリティ境界の中で動き、RBAC・監査ログ・SSO をそのまま使います。</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM7 10l3 2-3 2M12 14h5"/></svg><strong>CoCo で作って、デプロイ</strong><span>プロンプトを渡すと、CoCo がアプリの雛形づくりからデプロイまで進めます。</span></li>
+        </ul>
+      </div>
+    </section>
     <section class="section wrap" id="experience" aria-labelledby="how-title">
       <div class="section-heading"><div><p class="eyebrow">THE PACK EXPERIENCE</p><h2 id="how-title">見て、試して、自分のものに。</h2></div><p>全体像の把握から、自社データでの PoC まで。</p></div>
       <div class="steps-grid">
         <article class="step"><span class="step-number">01 / SEE</span><h3>何が変わるかを見る。</h3><p>リスクの発見、傾向の把握、意思決定の改善にどう役立つかを確認し、自社のどこに合うかを判断します。</p></article>
         <article class="step"><span class="step-number">02 / TRY</span><h3>サンプルデータで試す。</h3><p>自社のデータをつながずに、ワークフローを確認できます。ブラウザで動く例から、Snowflake の機能がどう支えているかを体験します。</p></article>
-        <article class="step"><span class="step-number">03 / DEPLOY</span><h3>自社向けに仕上げる。</h3><p>サンプルコードと手順から始め、開発環境に自社データを接続します。Cortex Code で、自社の問いと業務に合わせて調整します。</p></article>
+        <article class="step"><span class="step-number">03 / DEPLOY</span><h3>App Runtime にデプロイする。</h3><p>サンプルコードと手順から始め、開発環境で自社データにつなぎます。CoCo で問いと業務に合わせて直し、自社のアカウントの App Runtime に出します。</p></article>
       </div>
-      <p class="section-note">公開しているサンプルには、それぞれ前提条件と制約があります。手元で動かすものもあるため、自社データを接続する前に権限とコストを確認してください。</p>
+      <p class="section-note">公開しているサンプルには、それぞれ前提条件と制約があります。自社データを接続する前に、権限とコストを確認してください。App Runtime は、Trial アカウントと Gov リージョンでは使えません。</p>
     </section>
     <section class="catalog-section" id="catalog" aria-labelledby="catalog-title">
       <div class="wrap">
-        <div class="section-heading"><div><p class="eyebrow">THE COLLECTION</p><h2 id="catalog-title">次の出発点を見つける。</h2></div><span class="collection-label">目的・業種・業務から探す</span></div>
+        <div class="section-heading"><div><p class="eyebrow">THE COLLECTION</p><h2 id="catalog-title">次に作るアプリを見つける。</h2></div><span class="collection-label">目的・業種・業務から探す</span></div>
         <div class="outcomes" role="group" aria-labelledby="outcomes-title">
           <h3 id="outcomes-title" class="outcomes-title">目的から選ぶ</h3>
           <div id="outcome-tiles" class="outcome-tiles"></div>
@@ -160,6 +183,6 @@
     <p class="disclaimer">Snow Packs Japan は説明用に作成した非公式のサンプル集で、Snowflake の公式製品ではなく、Snowflake サポートの対象外です。顧客の実データは含まず、すべて合成データまたは公開データを使っています。本番で使う前に、必ず確認とテストを行ってください。</p>
     <p class="disclaimer">法務・規制・コンプライアンス・財務上の助言ではありません。AI の出力には誤りが含まれる場合があるため、使う前に確認してください。パックを自社のアカウントで動かすと、Snowflake のクレジットとストレージが消費されます。</p>
     <p class="disclaimer">Snowflake、Cortex、Snowpark、Streamlit は Snowflake Inc. の商標です。その他の名称は架空のもの、または各所有者に帰属します。サイトの構成は <a href="https://sfc-gh-ooral.github.io/snow-packs/">Snow Packs</a>（Apache 2.0）を参考にしています。</p></div>
-    <div class="footer-meta"><span>各パックのライセンスはリポジトリを参照</span><span>サイト更新 <time datetime="2026-12-04">2026年12月4日</time></span></div></div></footer>
+    <div class="footer-meta"><span>各パックのライセンスはリポジトリを参照</span><span>サイト更新 <time datetime="2026-12-06">2026年12月6日</time></span></div></div></footer>
 </body>
 </html>

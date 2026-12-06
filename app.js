@@ -1,5 +1,5 @@
-// Snow Packs Japan catalog. Renders packs.json into cards, a details drawer, and
-// a hero that crossfades between card art, a screenshot wall, and a polar bear.
+// Snow Packs Japan catalog. Renders packs.json into cards, a details drawer, and a hero that
+// crossfades between an app running on App Runtime, a screenshot wall, and a polar bear.
 // Structure adapted from Snow Packs (https://sfc-gh-ooral.github.io/snow-packs/, Apache 2.0).
 (() => {
   const search = document.querySelector("#search");
@@ -98,17 +98,48 @@
     return data;
   }
 
-  // ---------- Hero: card art -> screenshot wall -> polar bear, slow crossfades ----------
+  // ---------- Hero: app on App Runtime -> screenshot wall -> polar bear, slow crossfades ----------
 
-  const SCENE_MS = { art: 8000, wall: 14000, bear: 8000 };
-  const FIRST_MS = 2500;
-  const ORDER = ["art", "wall", "bear"];
+  const SCENE_MS = { runtime: 12000, wall: 14000, bear: 8000 };
+  const FIRST_MS = 12000;
+  const ORDER = ["runtime", "wall", "bear"];
+  const APP_MS = 3000;
+
+  // The app window of the first scene shows the packs whose Live version runs on App Runtime
+  // ("App Runtime" in features), newest first, two screens each. Returns a function that shows the next one.
+  function buildAppWindow() {
+    const screen = document.querySelector("#rt-screen");
+    const name = document.querySelector("#rt-app");
+    const tag = document.querySelector("#rt-tag");
+    const onRuntime = packs.filter(pack => pack.features.includes("App Runtime")).reverse();
+    const shots = (onRuntime.length ? onRuntime : packs).flatMap(pack => (pack.images || []).slice(0, 2).map(image => ({
+      src: image.src, name: pack.title.split("：")[0], tag: `${pack.industry} · ${pack.function}`,
+    })));
+    if (!shots.length) return () => {};
+    const imgs = shots.map(shot => {
+      const img = element("img");
+      Object.assign(img, { src: shot.src, alt: "", width: 960, height: 600, decoding: "async" });
+      return img;
+    });
+    screen.replaceChildren(...imgs);
+    let at = 0;
+    const show = n => {
+      imgs[at].classList.remove("is-on");
+      at = n % imgs.length;
+      imgs[at].classList.add("is-on");
+      name.textContent = shots[at].name;
+      tag.textContent = shots[at].tag;
+    };
+    show(0);
+    return () => show(at + 1);
+  }
 
   function buildHero() {
     const wall = document.querySelector("#hero-wall");
     const art = wall.parentElement;
+    const nextApp = buildAppWindow();
     const shots = packs.flatMap(pack => (pack.images || []).map(image => ({ ...image, title: pack.title }))).slice(0, 24);
-    // With reduced motion or Data Saver the card art stays put.
+    // With reduced motion or Data Saver the first app stays put.
     if (shots.length < 4 || matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData) return;
     const columns = [shots.filter((_, n) => n % 2 === 0), shots.filter((_, n) => n % 2 === 1)];
     wall.replaceChildren(...columns.map((column, n) => {
@@ -127,7 +158,7 @@
     }));
     wall.hidden = false;
     art.classList.add("has-wall");
-    art.dataset.scene = "art";
+    art.dataset.scene = "runtime";
     const pause = document.querySelector("#wall-pause");
     let timer;
     const next = () => {
@@ -136,6 +167,9 @@
       timer = setTimeout(next, SCENE_MS[scene]);
     };
     timer = setTimeout(next, FIRST_MS);
+    setInterval(() => {
+      if (art.dataset.scene === "runtime" && !art.classList.contains("wall-paused") && !document.hidden) nextApp();
+    }, APP_MS);
     pause.hidden = false;
     pause.addEventListener("click", () => {
       const paused = art.classList.toggle("wall-paused");
@@ -345,7 +379,7 @@
     parts.push(section("試す", element("p", "", runs)));
     const prompt = element("pre", "coco-prompt");
     prompt.textContent = cocoPrompt(pack);
-    parts.push(section("Cortex Code で自分のものに", element("p", "", "Cortex Code を開き、このプロンプトを貼り付けて始めます。"), prompt, copyButton("プロンプトをコピー", () => cocoPrompt(pack))));
+    parts.push(section("CoCo で自分のものに", element("p", "", "CoCo（Snowflake の AI コーディングエージェント）を開き、このプロンプトを貼り付けて始めます。"), prompt, copyButton("プロンプトをコピー", () => cocoPrompt(pack))));
     const actions = element("div", "drawer-actions");
     if (pack.demoUrl) actions.append(link("▶ Try it!", pack.demoUrl, "button primary", `${pack.title} をブラウザで試す`));
     actions.append(
