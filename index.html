@@ -53,6 +53,30 @@
             </div>
           </div>
         </div>
+        <!-- Serverless compute (Public Preview): app.js plays one idle cycle each time this scene shows -->
+        <div class="hero-scene hero-serverless">
+          <div class="svl-card" id="svl-card" data-state="zero">
+            <div class="svl-head"><strong>Serverless</strong><code>compute_resource: SERVERLESS</code><span class="svl-badge">プレビュー</span></div>
+            <div class="svl-stage">
+              <div class="svl-user"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg><span>社員</span></div>
+              <div class="svl-wire"><span class="svl-wire-label">リクエスト</span><i class="svl-dot" id="svl-req"></i><i class="svl-dot svl-res" id="svl-res"></i></div>
+              <div class="svl-app">
+                <div class="svl-box">
+                  <div class="svl-rack"><i></i><i></i><i></i></div>
+                  <span data-when="zero">停止中（ゼロ）</span><span data-when="starting">起動中</span><span data-when="serving">応答中</span><span data-when="idle">アイドル</span>
+                </div>
+                <div class="svl-bar"><b id="svl-bar"></b></div>
+                <span class="svl-timer-label">アイドルタイマー（既定 1 時間）</span>
+              </div>
+            </div>
+            <div class="svl-count"><i></i><span data-n="0">稼働インスタンス 0</span><span data-n="1">稼働インスタンス 1</span></div>
+            <div class="svl-foot">
+              <strong>使っていない間は、ゼロまで縮小</strong>
+              <span>リクエストで起動し、動いている間だけ課金されます。URL はそのまま</span>
+              <code>https://&lt;url_prefix&gt;-apps.&lt;org&gt;-&lt;account&gt;.&lt;region&gt;.&lt;cloud&gt;.snowflake.app</code>
+            </div>
+          </div>
+        </div>
         <div id="hero-wall" class="hero-scene hero-wall" hidden></div>
         <div class="hero-scene hero-bear" id="hero-bear">
           <svg viewBox="0 0 480 400" fill="none">
@@ -138,6 +162,7 @@
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><strong>データを動かさない</strong><span>同じ Snowflake の中のデータに直接アクセスします。データのコピーも外部 API 層も要りません。</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg><strong>SSO とガバナンスを引き継ぐ</strong><span>Snowflake のセキュリティ境界の中で動き、RBAC・監査ログ・SSO をそのまま使います。</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM7 10l3 2-3 2M12 14h5"/></svg><strong>CoCo で作って、デプロイ</strong><span>プロンプトを渡すと、CoCo がアプリの雛形づくりからデプロイまで進めます。</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M3 12h3M18 12h3M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg><strong>使うときだけ動く</strong><span>Serverless（プレビュー）なら、リクエストで起動し、アイドルが続くと止まります。<a href="https://docs.snowflake.com/en/developer-guide/snowflake-app-runtime/serverless" target="_blank" rel="noopener noreferrer" aria-label="Serverless compute の公式ドキュメント（英語、新しいタブで開く）">公式ドキュメント（英語）</a></span></li>
         </ul>
       </div>
     </section>
