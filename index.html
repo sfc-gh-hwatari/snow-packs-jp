@@ -53,30 +53,6 @@
             </div>
           </div>
         </div>
-        <!-- Serverless compute (Public Preview): app.js plays one idle cycle each time this scene shows -->
-        <div class="hero-scene hero-serverless">
-          <div class="svl-card" id="svl-card" data-state="zero">
-            <div class="svl-head"><strong>Serverless</strong><code>compute_resource: SERVERLESS</code><span class="svl-badge">プレビュー</span></div>
-            <div class="svl-stage">
-              <div class="svl-user"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg><span>社員</span></div>
-              <div class="svl-wire"><span class="svl-wire-label">リクエスト</span><i class="svl-dot" id="svl-req"></i><i class="svl-dot svl-res" id="svl-res"></i></div>
-              <div class="svl-app">
-                <div class="svl-box">
-                  <div class="svl-rack"><i></i><i></i><i></i></div>
-                  <span data-when="zero">停止中（ゼロ）</span><span data-when="starting">起動中</span><span data-when="serving">応答中</span><span data-when="idle">アイドル</span>
-                </div>
-                <div class="svl-bar"><b id="svl-bar"></b></div>
-                <span class="svl-timer-label">アイドルタイマー（既定 1 時間）</span>
-              </div>
-            </div>
-            <div class="svl-count"><i></i><span data-n="0">稼働インスタンス 0</span><span data-n="1">稼働インスタンス 1</span></div>
-            <div class="svl-foot">
-              <strong>使っていない間は、ゼロまで縮小</strong>
-              <span>リクエストで起動し、動いている間だけ課金されます。URL はそのまま</span>
-              <code>https://&lt;url_prefix&gt;-apps.&lt;org&gt;-&lt;account&gt;.&lt;region&gt;.&lt;cloud&gt;.snowflake.app</code>
-            </div>
-          </div>
-        </div>
         <div id="hero-wall" class="hero-scene hero-wall" hidden></div>
         <div class="hero-scene hero-bear" id="hero-bear">
           <svg viewBox="0 0 480 400" fill="none">

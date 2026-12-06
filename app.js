@@ -1,5 +1,5 @@
-// Snow Packs Japan catalog. Renders packs.json into cards, a details drawer, and a hero that crossfades
-// between an app running on App Runtime, a serverless app's idle cycle, a screenshot wall, and a polar bear.
+// Snow Packs Japan catalog. Renders packs.json into cards, a details drawer, and a hero that
+// crossfades between an app running on App Runtime, a screenshot wall, and a polar bear.
 // Structure adapted from Snow Packs (https://sfc-gh-ooral.github.io/snow-packs/, Apache 2.0).
 (() => {
   const search = document.querySelector("#search");
@@ -98,11 +98,11 @@
     return data;
   }
 
-  // ---------- Hero: app on App Runtime -> serverless -> screenshot wall -> polar bear, slow crossfades ----------
+  // ---------- Hero: app on App Runtime -> screenshot wall -> polar bear, slow crossfades ----------
 
-  const SCENE_MS = { runtime: 12000, serverless: 13500, wall: 14000, bear: 8000 };
+  const SCENE_MS = { runtime: 12000, wall: 14000, bear: 8000 };
   const FIRST_MS = 12000;
-  const ORDER = ["runtime", "serverless", "wall", "bear"];
+  const ORDER = ["runtime", "wall", "bear"];
   const APP_MS = 3000;
 
   // The app window of the first scene shows the packs whose Live version runs on App Runtime
@@ -134,65 +134,6 @@
     return () => show(at + 1);
   }
 
-  // The serverless scene plays one idle cycle of a serverless app each time it shows, after the
-  // animation on the Snowflake docs page "Serverless compute": zero -> a request arrives and waits
-  // while the app starts -> serving while requests come and go -> the idle timer fills -> zero.
-  // Returns play(); the cycle holds while the hero is paused or the tab is hidden.
-  function buildServerless(art) {
-    const card = document.querySelector("#svl-card");
-    const req = document.querySelector("#svl-req");
-    const res = document.querySelector("#svl-res");
-    const bar = document.querySelector("#svl-bar");
-    const END = "calc(100% - 12px)";
-    let run = 0;
-    const live = id => id === run && art.dataset.scene === "serverless";
-    const held = () => art.classList.contains("wall-paused") || document.hidden;
-    const wait = async (id, ms) => {
-      while (ms > 0) {
-        await new Promise(resolve => setTimeout(resolve, 100));
-        if (!live(id)) return false;
-        if (!held()) ms -= 100;
-      }
-      return true;
-    };
-    const animate = async (id, el, frames, ms, easing = "ease-in-out") => {
-      const anim = el.animate(frames, { duration: ms, easing, fill: "forwards" });
-      if (held()) anim.pause();
-      await anim.finished.catch(() => {});
-      return live(id);
-    };
-    const hide = el => el.animate([{ opacity: 0 }], { duration: 150, fill: "forwards" });
-    const send = id => animate(id, req, [{ left: "0px", opacity: 0 }, { opacity: 1, offset: .15 }, { left: END, opacity: 1 }], 650);
-    const reply = async id => {
-      hide(req);
-      const ok = await animate(id, res, [{ left: END, opacity: 0 }, { opacity: 1, offset: .15 }, { left: "0px", opacity: 1 }], 650);
-      hide(res);
-      return ok;
-    };
-    async function cycle(id) {
-      for (const el of [req, res, bar]) el.getAnimations().forEach(anim => anim.cancel());
-      card.dataset.state = "zero";
-      if (!await wait(id, 1800) || !await send(id)) return;
-      card.dataset.state = "starting";
-      if (!await wait(id, 1500)) return;
-      card.dataset.state = "serving";
-      if (!await reply(id) || !await wait(id, 300)) return;
-      for (let n = 0; n < 2; n++) if (!await send(id) || !await reply(id) || !await wait(id, 250)) return;
-      card.dataset.state = "idle";
-      if (!await animate(id, bar, [{ width: "0%" }, { width: "100%" }], 3000, "linear") || !await wait(id, 200)) return;
-      card.dataset.state = "zero";
-      await animate(id, bar, [{ width: "100%" }, { width: "0%" }], 300);
-    }
-    return {
-      play: () => cycle(++run),
-      // Only the animations in flight: play() on a finished one would run it again.
-      hold: paused => card.getAnimations({ subtree: true }).forEach(anim => {
-        if (paused && anim.playState === "running") anim.pause();
-        else if (!paused && anim.playState === "paused") anim.play();
-      }),
-    };
-  }
-
   function buildHero() {
     const wall = document.querySelector("#hero-wall");
     const art = wall.parentElement;
@@ -218,13 +159,11 @@
     wall.hidden = false;
     art.classList.add("has-wall");
     art.dataset.scene = "runtime";
-    const serverless = buildServerless(art);
     const pause = document.querySelector("#wall-pause");
     let timer;
     const next = () => {
       const scene = ORDER[(ORDER.indexOf(art.dataset.scene) + 1) % ORDER.length];
       art.dataset.scene = scene;
-      if (scene === "serverless") serverless.play();
       timer = setTimeout(next, SCENE_MS[scene]);
     };
     timer = setTimeout(next, FIRST_MS);
@@ -234,7 +173,6 @@
     pause.hidden = false;
     pause.addEventListener("click", () => {
       const paused = art.classList.toggle("wall-paused");
-      serverless.hold(paused);
       pause.setAttribute("aria-pressed", String(paused));
       pause.textContent = paused ? "アニメーションを再開" : "アニメーションを停止";
       clearTimeout(timer);
