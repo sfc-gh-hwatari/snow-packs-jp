@@ -113,7 +113,7 @@ h1 { font-size: clamp(3.4rem, 6.7vw, 5.6rem); margin-bottom: 20px; letter-spacin
 .hero-bear .bob.b { animation-delay: -3s; }
 .hero-bear .flake { animation: drift 9s linear infinite; }
 .hero-bear .f2 { animation-delay: -2s; } .hero-bear .f3 { animation-delay: -4s; } .hero-bear .f4 { animation-delay: -6s; } .hero-bear .f5 { animation-delay: -7.5s; }
-.hero-bear .head { transform-origin: 236px 200px; transition: transform .9s ease; }
+.hero-bear .head { transform-origin: 236px 140px; transition: transform .9s ease; }
 .hero-bear .st, .hero-bear .n1, .hero-bear .eyes-half, .hero-bear .eyes-closed, .hero-bear .mouth-yawn { display: none; }
 .hero-bear .tip { color: #9cc6da; transition: color .6s; }
 .hero-bear .screen { transition: fill .6s; }
@@ -126,7 +126,7 @@ h1 { font-size: clamp(3.4rem, 6.7vw, 5.6rem); margin-bottom: 20px; letter-spacin
 .hero-bear[data-state="asleep"] .st-asleep, .hero-bear[data-state="knock"] .st-asleep { display: block; }
 .hero-bear[data-state="asleep"] .eyes-open, .hero-bear[data-state="knock"] .eyes-open { display: none; }
 .hero-bear[data-state="asleep"] .eyes-closed, .hero-bear[data-state="knock"] .eyes-closed { display: block; }
-.hero-bear[data-state="asleep"] .head, .hero-bear[data-state="knock"] .head { transform: rotate(7deg) translateY(5px); }
+.hero-bear[data-state="asleep"] .head, .hero-bear[data-state="knock"] .head { transform: rotate(5deg) translateY(4px); }
 .hero-bear[data-state="asleep"] .zzz, .hero-bear[data-state="knock"] .zzz { opacity: 1; }
 .hero-bear .z { animation: zfloat 2.4s ease-in-out infinite; }
 .hero-bear .z2 { animation-delay: .4s; } .hero-bear .z3 { animation-delay: .8s; }
@@ -160,10 +160,10 @@ h1 { font-size: clamp(3.4rem, 6.7vw, 5.6rem); margin-bottom: 20px; letter-spacin
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes drift { from { translate: 0 -20px; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { translate: -14px 120px; opacity: 0; } }
 @keyframes zfloat { 0%, 100% { transform: translateY(0); opacity: .45; } 50% { transform: translateY(-6px); opacity: 1; } }
-@keyframes req-fly { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translate(148px, 10px); opacity: 0; } }
+@keyframes req-fly { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translate(-126px, 16px); opacity: 0; } }
 @keyframes tip-blink { 50% { color: #ffffff; } }
 @keyframes bob-head { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-3deg); } }
-@keyframes drowse { 0% { transform: rotate(0); } 40% { transform: rotate(4deg) translateY(2px); } 55% { transform: rotate(1deg); } 100% { transform: rotate(6deg) translateY(4px); } }
+@keyframes drowse { 0% { transform: rotate(0); } 40% { transform: rotate(3deg) translateY(2px); } 55% { transform: rotate(1deg); } 100% { transform: rotate(4deg) translateY(3px); } }
 
 /* sections */
 .problem-band { background: var(--surface); border-block: 1px solid var(--line); }

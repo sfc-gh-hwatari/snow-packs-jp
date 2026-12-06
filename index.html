@@ -58,12 +58,12 @@
           <svg viewBox="0 0 480 400" fill="none">
             <defs>
               <radialGradient id="bear-sky" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#e3f6fd"/><stop offset=".7" stop-color="#c7ecfa" stop-opacity=".55"/><stop offset="1" stop-color="#c7ecfa" stop-opacity="0"/></radialGradient>
-              <linearGradient id="bear-fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcedf8"/></linearGradient>
-              <linearGradient id="bear-vest" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa3ab"/><stop offset="1" stop-color="#7f8891"/></linearGradient>
+              <!-- fur: white with the light-blue shading along the outline that the Snowflake polar bear has -->
+              <radialGradient id="pb-fur" cx="40%" cy="36%" r="72%"><stop offset="0" stop-color="#ffffff"/><stop offset=".46" stop-color="#ffffff"/><stop offset=".74" stop-color="#d9eef9"/><stop offset="1" stop-color="#8fcbea"/></radialGradient>
               <linearGradient id="bear-ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4fbfe"/><stop offset="1" stop-color="#cdeefb"/></linearGradient>
               <!-- Snowflake mark: six arms with chevrons around a small hexagon -->
-              <symbol id="sf-mark" viewBox="-12 -12 24 24">
-                <g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <symbol id="sf-mark" viewBox="-12 -12 24 24" overflow="visible">
+                <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width: var(--sfw, 2.3px)">
                   <path id="sf-arm" d="M0 -3.6V-10.6M-3.1 -8.3L0 -11 3.1 -8.3"/>
                   <use href="#sf-arm" transform="rotate(60)"/><use href="#sf-arm" transform="rotate(120)"/><use href="#sf-arm" transform="rotate(180)"/><use href="#sf-arm" transform="rotate(240)"/><use href="#sf-arm" transform="rotate(300)"/>
                 </g>
@@ -74,86 +74,94 @@
             <circle cx="240" cy="190" r="165" stroke="#9fc3d4" stroke-opacity=".5"/>
             <!-- floating cards: the app's state and the idle timer (Serverless compute) -->
             <g class="bob">
-              <rect x="26" y="54" width="158" height="80" rx="12" fill="#11567f"/>
-              <text x="40" y="76" fill="#9fd6ec" font-size="9" font-weight="700" letter-spacing="1.5">SERVERLESS</text>
-              <text class="st st-asleep" x="40" y="103" fill="#fff" font-size="17" font-weight="800">停止中（ゼロ）</text>
-              <text class="st st-waking" x="40" y="103" fill="#fff" font-size="17" font-weight="800">起動中…</text>
-              <text class="st st-serving" x="40" y="103" fill="#fff" font-size="17" font-weight="800">応答中</text>
-              <text class="st st-idle" x="40" y="103" fill="#fff" font-size="17" font-weight="800">アイドル</text>
-              <circle class="run-dot" cx="44" cy="119" r="3.5"/>
-              <text class="n0" x="53" y="122.5" fill="#cfe9f7" font-size="9.5">稼働インスタンス 0</text>
-              <text class="n1" x="53" y="122.5" fill="#cfe9f7" font-size="9.5">稼働インスタンス 1</text>
+              <rect x="18" y="54" width="152" height="80" rx="12" fill="#11567f"/>
+              <text x="31" y="76" fill="#9fd6ec" font-size="9" font-weight="700" letter-spacing="1.5">SERVERLESS</text>
+              <text class="st st-asleep" x="31" y="103" fill="#fff" font-size="17" font-weight="800">停止中（ゼロ）</text>
+              <text class="st st-waking" x="31" y="103" fill="#fff" font-size="17" font-weight="800">起動中…</text>
+              <text class="st st-serving" x="31" y="103" fill="#fff" font-size="17" font-weight="800">応答中</text>
+              <text class="st st-idle" x="31" y="103" fill="#fff" font-size="17" font-weight="800">アイドル</text>
+              <circle class="run-dot" cx="35" cy="119" r="3.5"/>
+              <text class="n0" x="44" y="122.5" fill="#cfe9f7" font-size="9.5">稼働インスタンス 0</text>
+              <text class="n1" x="44" y="122.5" fill="#cfe9f7" font-size="9.5">稼働インスタンス 1</text>
             </g>
             <g class="bob b">
-              <rect x="318" y="54" width="136" height="80" rx="12" fill="#fff" stroke="#a1d9ed"/>
-              <text x="332" y="76" fill="#11567f" font-size="9" font-weight="700" letter-spacing="1">アイドルタイマー</text>
-              <rect x="332" y="90" width="108" height="10" rx="5" fill="#eaf5fa" stroke="#cfe3ee"/>
-              <rect class="tbar" x="332" y="90" width="108" height="10" rx="5" fill="#e8a33d"/>
-              <text x="332" y="120" fill="#6b8093" font-size="9">1 時間使われないと停止</text>
+              <rect x="338" y="54" width="126" height="80" rx="12" fill="#fff" stroke="#a1d9ed"/>
+              <text x="350" y="76" fill="#11567f" font-size="9" font-weight="700" letter-spacing="1">アイドルタイマー</text>
+              <rect x="350" y="90" width="102" height="10" rx="5" fill="#eaf5fa" stroke="#cfe3ee"/>
+              <rect class="tbar" x="350" y="90" width="102" height="10" rx="5" fill="#e8a33d"/>
+              <text x="350" y="120" fill="#6b8093" font-size="9">1 時間使われないと停止</text>
             </g>
             <!-- ice floe -->
             <path d="M62 330 L128 304 L300 296 L414 312 L432 334 L382 350 L122 354 Z" fill="url(#bear-ice)" stroke="#a9dcf0"/>
             <path d="M62 330 L122 354 L382 350 L432 334 L432 346 L382 364 L122 368 L62 344 Z" fill="#b6e2f5"/>
             <path d="M40 382 q30 -8 60 0 t60 0 M300 384 q30 -8 60 0 t60 0" stroke="#9fd0e6" stroke-width="2" stroke-linecap="round" opacity=".7"/>
-            <!-- requests flying to the app on the tablet -->
-            <g class="reqs" style="color:#29b5e8">
-              <use class="req r1" href="#sf-mark" x="36" y="246" width="18" height="18"/>
-              <use class="req r2" href="#sf-mark" x="36" y="246" width="18" height="18"/>
-              <use class="req r3" href="#sf-mark" x="36" y="246" width="18" height="18"/>
-            </g>
-            <!-- the Snowflake polar bear: snowflake antennae, gray vest, blue scarf, ink outlines -->
-            <g class="bear" stroke="#1d2b36" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-              <ellipse cx="234" cy="334" rx="122" ry="10" fill="#0b3a5b" opacity=".08" stroke="none"/>
-              <path d="M158 306 C146 254 160 206 234 200 C308 206 322 254 310 306 C300 336 168 336 158 306Z" fill="url(#bear-fur)"/>
-              <path d="M170 220 C156 248 155 286 166 312 L207 316 C209 282 209 246 215 210 Z" fill="url(#bear-vest)"/>
-              <path d="M298 220 C312 248 313 286 302 312 L261 316 C259 282 259 246 253 210 Z" fill="url(#bear-vest)"/>
-              <path d="M190 204 C214 218 254 218 278 204 L282 218 C256 234 212 234 186 218 Z" fill="#29b5e8" stroke-width="2.6"/>
-              <path d="M222 224 L246 224 L250 304 L226 306 Z" fill="#29b5e8" stroke-width="2.6"/>
-              <use href="#sf-mark" x="226" y="226" width="20" height="20" stroke="none" style="color:#fff"/>
-              <ellipse cx="190" cy="322" rx="42" ry="21" fill="url(#bear-fur)"/>
-              <ellipse cx="278" cy="324" rx="42" ry="21" fill="url(#bear-fur)"/>
-              <g fill="#d3e7f3" stroke="none"><ellipse cx="190" cy="326" rx="18" ry="10"/><ellipse cx="278" cy="328" rx="18" ry="10"/></g>
-              <!-- arms and the tablet (the app) -->
-              <path d="M176 214 C146 236 148 286 180 300 L198 284 C180 274 178 244 194 228 Z" fill="url(#bear-fur)"/>
-              <path d="M292 214 C322 236 318 278 292 292 L276 276 C290 266 288 240 274 226 Z" fill="url(#bear-fur)"/>
-              <g transform="rotate(-6 236 282)">
-                <rect x="186" y="252" width="102" height="62" rx="9" fill="#11567f" stroke-width="2.6"/>
-                <rect class="screen" x="193" y="259" width="88" height="48" rx="5" fill="#0b3a5b" stroke="none"/>
+            <!-- the Snowflake polar bear: long-snouted head in 3/4 view, snowflake antennae, blue scarf, ink outlines -->
+            <g class="bear" stroke="#141414" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+              <ellipse cx="238" cy="341" rx="106" ry="9" fill="#0b3a5b" opacity=".1" stroke="none"/>
+              <!-- legs -->
+              <path d="M182 284 C174 300 168 312 154 320 C138 330 144 343 168 344 C190 345 208 341 213 328 C218 312 214 298 210 286 Z" fill="url(#pb-fur)"/>
+              <path d="M262 288 C260 304 260 318 266 328 C274 341 304 345 326 338 C342 332 334 319 316 311 C305 303 300 293 298 284 Z" fill="url(#pb-fur)"/>
+              <!-- body -->
+              <path d="M210 144 C188 147 172 164 166 192 C158 228 156 266 166 290 C176 312 196 322 216 318 C226 316 232 308 238 306 C246 308 252 318 264 320 C284 322 300 312 306 292 C318 264 318 226 310 194 C303 166 286 149 264 144 Z" fill="url(#pb-fur)"/>
+              <!-- scarf: wrap around the neck and the front tail with the Snowflake mark and wordmark -->
+              <path d="M196 140 C214 151 256 152 280 139 C286 145 288 152 286 159 C262 173 212 173 192 159 C190 152 192 146 196 140 Z" fill="#22b4ea"/>
+              <path d="M196 157 C218 168 258 168 283 156" stroke="#0e8cc2" stroke-width="3" fill="none"/>
+              <path d="M221 157 L248 157 C250 188 251 218 253 252 L226 255 C224 222 222 190 221 157 Z" fill="#22b4ea"/>
+              <path d="M221 159 C222 190 224 222 226 255" stroke-width="5.2" fill="none"/>
+              <use href="#sf-mark" x="225.5" y="161" width="21" height="21" stroke="none" style="color:#fff"/>
+              <text transform="translate(231.6 187) rotate(90)" fill="#fff" stroke="none" font-size="10.2" font-weight="500" letter-spacing=".2">snowflake<tspan font-size="5" dy="-3">®</tspan></text>
+              <!-- arms: thick, out from the body, bent at the elbow, paws on the tablet -->
+              <path d="M190 154 C160 166 142 196 142 228 C142 256 166 282 206 290 L213 266 C192 262 178 248 176 230 C175 212 182 190 198 174 Z" fill="url(#pb-fur)"/>
+              <path d="M284 152 C312 162 334 196 334 228 C334 252 320 274 302 284 L295 262 C305 254 309 240 307 226 C305 206 297 188 281 176 Z" fill="url(#pb-fur)"/>
+              <g transform="rotate(-5 262 278)">
+                <rect x="214" y="250" width="96" height="58" rx="8" fill="#11567f" stroke-width="2.8"/>
+                <rect class="screen" x="221" y="257" width="82" height="44" rx="5" fill="#0b3a5b" stroke="none"/>
                 <g class="chart" stroke="none">
-                  <rect x="200" y="284" width="10" height="17" rx="2" fill="#29b5e8"/>
-                  <rect x="215" y="275" width="10" height="26" rx="2" fill="#29b5e8"/>
-                  <rect x="230" y="268" width="10" height="33" rx="2" fill="#7fe0ff"/>
-                  <rect x="245" y="277" width="10" height="24" rx="2" fill="#29b5e8"/>
-                  <rect x="260" y="263" width="10" height="38" rx="2" fill="#b9f3e4"/>
-                  <polyline points="205,280 220,271 235,263 250,271 265,258" stroke="#ffd27a" stroke-width="2.4" fill="none"/>
+                  <rect x="228" y="281" width="9" height="15" rx="2" fill="#29b5e8"/>
+                  <rect x="242" y="273" width="9" height="23" rx="2" fill="#29b5e8"/>
+                  <rect x="256" y="266" width="9" height="30" rx="2" fill="#7fe0ff"/>
+                  <rect x="270" y="274" width="9" height="22" rx="2" fill="#29b5e8"/>
+                  <rect x="284" y="262" width="9" height="34" rx="2" fill="#b9f3e4"/>
+                  <polyline points="232,277 246,269 260,261 274,268 288,257" stroke="#ffd27a" stroke-width="2.2" fill="none"/>
                 </g>
               </g>
-              <ellipse cx="190" cy="294" rx="17" ry="14" fill="url(#bear-fur)"/>
-              <ellipse cx="284" cy="284" rx="17" ry="14" fill="url(#bear-fur)"/>
-              <!-- head with snowflake antennae -->
+              <path d="M200 270 C206 262 222 262 228 270 C232 278 228 290 216 292 C204 293 196 282 200 270 Z" fill="url(#pb-fur)"/>
+              <path d="M205 286 C209 283 214 283 218 285" fill="none" stroke-width="2"/>
+              <path d="M292 264 C298 256 314 258 318 266 C322 276 316 286 304 287 C292 287 288 274 292 264 Z" fill="url(#pb-fur)"/>
+              <path d="M297 280 C301 277 306 277 310 279" fill="none" stroke-width="2"/>
+              <!-- head (3/4 view, snout to the right) -->
               <g class="head">
-                <path d="M220 106 C216 90 212 78 206 64" fill="none" stroke-width="2.6"/>
-                <path d="M252 104 C256 88 262 76 270 62" fill="none" stroke-width="2.6"/>
-                <use class="tip" href="#sf-mark" x="193" y="42" width="26" height="26" stroke="none"/>
-                <use class="tip" href="#sf-mark" x="257" y="40" width="26" height="26" stroke="none"/>
-                <circle cx="194" cy="114" r="17" fill="url(#bear-fur)"/><circle cx="195" cy="116" r="8.5" fill="#2b3640" stroke="none"/>
-                <circle cx="278" cy="112" r="17" fill="url(#bear-fur)"/><circle cx="277" cy="114" r="8.5" fill="#2b3640" stroke="none"/>
-                <ellipse cx="236" cy="154" rx="58" ry="50" fill="url(#bear-fur)"/>
-                <ellipse cx="240" cy="174" rx="23" ry="15" fill="#fbfdff" stroke="none"/>
-                <g class="eyes-open" fill="#1d2b36" stroke="none"><ellipse cx="217" cy="148" rx="4.8" ry="6.2"/><ellipse cx="257" cy="146" rx="4.8" ry="6.2"/><circle cx="218.6" cy="145.6" r="1.5" fill="#fff"/><circle cx="258.6" cy="143.6" r="1.5" fill="#fff"/></g>
-                <g class="eyes-half" fill="#1d2b36" stroke="none"><ellipse cx="217" cy="150" rx="5.2" ry="2.6"/><ellipse cx="257" cy="148" rx="5.2" ry="2.6"/></g>
-                <g class="eyes-closed" fill="none" stroke-width="2.8"><path d="M210 148 q7 6 14 0"/><path d="M250 146 q7 6 14 0"/></g>
-                <path d="M231 164 q9 -5 18 0 q-3 8 -9 9 q-6 -1 -9 -9Z" fill="#1d2b36" stroke-width="1.5"/>
-                <g class="mouth-smile"><path d="M240 173 v3" fill="none" stroke-width="2.4"/><path d="M231 177 q9 8 18 0" fill="none" stroke-width="2.4"/><path d="M236 180.5 q4 5 8 0 z" fill="#f08aa0" stroke="none"/></g>
-                <ellipse class="mouth-yawn" cx="240" cy="181" rx="4.5" ry="5.5" fill="#1d2b36" stroke="none"/>
-                <ellipse cx="205" cy="168" rx="7" ry="4" fill="#ffc9d6" opacity=".55" stroke="none"/>
+                <path d="M232 59 C230 51 228 44 225 37" fill="none" stroke-width="2.3"/>
+                <path d="M246 60 C249 52 251 45 253 38" fill="none" stroke-width="2.3"/>
+                <use href="#sf-mark" x="217" y="26" width="16" height="16" stroke="none" style="color:#141414; --sfw: 4.6px"/>
+                <use href="#sf-mark" x="245.5" y="27" width="16" height="16" stroke="none" style="color:#141414; --sfw: 4.6px"/>
+                <use class="tip" href="#sf-mark" x="217" y="26" width="16" height="16" stroke="none" style="--sfw: 2.3px"/>
+                <use class="tip" href="#sf-mark" x="245.5" y="27" width="16" height="16" stroke="none" style="--sfw: 2.3px"/>
+                <circle cx="192" cy="76" r="11.5" fill="url(#pb-fur)"/><circle cx="193" cy="77" r="5.8" fill="#1e1e1e" stroke="none"/>
+                <circle cx="218" cy="59" r="10.5" fill="url(#pb-fur)"/><circle cx="219" cy="60" r="5.2" fill="#1e1e1e" stroke="none"/>
+                <path d="M204 137 C185 128 177 101 186 80 C195 60 222 51 245 57 C262 61 271 71 275 81 C286 84 298 86 308 88 C320 90 324 108 316 115 C308 122 296 126 285 126 C279 132 270 138 257 140 C239 143 219 143 204 137 Z" fill="url(#pb-fur)"/>
+                <path d="M253 67 C257 64 263 64 267 66" fill="none" stroke-width="2.2"/>
+                <path d="M277 89 C281 93 286 95 292 95" fill="none" stroke-width="1.8" opacity=".55"/>
+                <ellipse class="eyes-open" cx="261" cy="77" rx="3.4" ry="4.6" fill="#141414" stroke="none" transform="rotate(-10 261 77)"/>
+                <ellipse class="eyes-half" cx="261" cy="79" rx="4" ry="1.9" fill="#141414" stroke="none"/>
+                <path class="eyes-closed" d="M255 78 C259 82 265 82 269 78" fill="none" stroke-width="2.4"/>
+                <path d="M305 90 C312 84 323 88 325 97 C326 106 318 111 309 109 C302 107 300 97 305 90 Z" fill="#141414" stroke-width="1.5"/>
+                <ellipse cx="313" cy="92" rx="3.2" ry="1.8" fill="#fff" opacity=".7" stroke="none"/>
+                <g class="mouth-smile"><path d="M311 114 C302 122 291 126 280 124 C276 123 274 121 273 118" fill="none" stroke-width="2.3"/><path d="M293 123 C294 130 302 131 304 124 Z" fill="#e04452" stroke-width="1.6"/></g>
+                <ellipse class="mouth-yawn" cx="296" cy="124" rx="5.8" ry="4.8" fill="#7a1c27" stroke-width="2"/>
               </g>
+            </g>
+            <!-- requests flying in to the app on the tablet -->
+            <g class="reqs" style="color:#29b5e8">
+              <use class="req r1" href="#sf-mark" x="440" y="256" width="18" height="18"/>
+              <use class="req r2" href="#sf-mark" x="440" y="256" width="18" height="18"/>
+              <use class="req r3" href="#sf-mark" x="440" y="256" width="18" height="18"/>
             </g>
             <!-- Zzz while the app is at zero -->
             <g class="zzz" fill="#6fa9c6" font-weight="800">
-              <text class="z z1" x="226" y="98" font-size="17">Z</text>
-              <text class="z z2" x="238" y="82" font-size="13">z</text>
-              <text class="z z3" x="247" y="68" font-size="10">z</text>
+              <text class="z z1" x="284" y="58" font-size="17">Z</text>
+              <text class="z z2" x="299" y="43" font-size="13">z</text>
+              <text class="z z3" x="310" y="31" font-size="10">z</text>
             </g>
             <!-- snowflakes -->
             <g class="flakes" stroke="#8fcde6" stroke-width="2" stroke-linecap="round">
