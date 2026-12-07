@@ -1,0 +1,220 @@
+<!doctype html>
+<!--
+  Snow Pack の説明ページの雛形（HR Intelligence のページから作成。CSS はそのまま使う）。
+  {{...}} を置き換え、HTML コメントのメモは消す。書き方は references/pack-page.md。
+  {{REPO}} = sfguide-<name>、{{PACK}} = パック名（英語）、{{SUBTITLE}} = 日本語の短い説明（「〜の例」）
+-->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{PACK}} · {{SUBTITLE}}</title>
+<meta name="description" content="{{120 字ほどの説明。何の例か、使う Snowflake の機能、ブラウザだけで試せること}}">
+<meta property="og:title" content="{{PACK}} · {{SUBTITLE}}">
+<meta property="og:description" content="{{h1 の 2 行をつないだ 1 文}}ブラウザだけで試せます。">
+<meta property="og:image" content="https://{{OWNER}}.github.io/{{REPO}}/images/{{HERO_IMAGE}}.jpg">
+<!-- favicon: 下のブランドマークの SVG を data URL にしたもの（# は %23、< > は %3C %3E） -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2329b5e8'/%3E%3Cstop offset='1' stop-color='%231a56db'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='1' y='1' width='38' height='38' rx='11' fill='url(%23g)'/%3E%3Cpath d='M20 9l9.5 5.5v11L20 31l-9.5-5.5v-11z' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f6f9fb;--surface:#fff;--ink:#0f2a3f;--ink2:#3b556a;--muted:#6b8093;--line:#e1e9f0;--brand:#29b5e8;--brand-ink:#0b6c94;--navy:#1a56db;--deep:#0a2a42;--chip:#eef6fb;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1622;--surface:#111f2d;--ink:#e8f1f8;--ink2:#b7c8d6;--muted:#8aa0b2;--line:#1f3446;--brand:#3cc3f2;--brand-ink:#7fd8f7;--navy:#3b82f6;--chip:#14283a;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"palt"}
+a{color:var(--brand-ink)}a:hover{text-decoration-thickness:2px}
+img{max-width:100%;height:auto;display:block}
+code{font-size:.92em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:18px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;color:var(--ink);letter-spacing:-.01em}
+.brand small{font-weight:600;color:var(--muted);font-size:12px}
+nav.links{margin-left:auto;display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+nav.links a{color:var(--ink2);text-decoration:none;font-size:13px;font-weight:650;padding:6px 10px;border-radius:8px}
+nav.links a:hover{background:var(--chip);color:var(--ink)}
+nav.links a.cta{background:var(--navy);color:#fff}
+.eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.16em;color:var(--brand-ink);text-transform:uppercase}
+.hero{padding-top:64px;padding-bottom:28px}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.2;letter-spacing:-.02em;margin:14px 0 18px}
+.hero h1 span{background:linear-gradient(90deg,#1590c4,#29b5e8 45%,#1a56db);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:16.5px;color:var(--ink2);max-width:820px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 24px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:12px;font-weight:750;font-size:14.5px;text-decoration:none}
+.btn.primary{background:var(--navy);color:#fff;box-shadow:0 10px 24px -12px rgba(26,86,219,.8)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn small{font-weight:600;color:var(--muted);font-size:12px}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.meta div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:13.5px;color:var(--ink2)}
+.meta b{display:block;font-size:11px;letter-spacing:.12em;color:var(--muted);margin-bottom:2px}
+.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px -34px rgba(10,42,66,.5);background:var(--surface)}
+.note{font-size:12.5px;color:var(--muted);margin-top:12px}
+.callout{margin-top:14px;border-left:4px solid #e8a33d;background:color-mix(in srgb,#e8a33d 10%,var(--surface));border-radius:10px;padding:12px 16px;font-size:13.5px;color:var(--ink2)}
+section{padding:64px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(24px,3.4vw,34px);line-height:1.35;letter-spacing:-.015em;margin:10px 0 16px}
+.personas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:28px 0}
+.persona{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.persona b{font-size:11px;letter-spacing:.12em;color:var(--brand-ink)}
+.persona p{margin:8px 0 0;font-weight:650}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.stat{border-radius:18px;padding:22px;background:linear-gradient(140deg,#0a2a42,#1a56db);color:#e9f6fd}
+.stat .v{font-size:40px;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.2}
+.stat p{margin:8px 0 0;font-size:13.5px;color:#d5e6fb}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+.role{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.role h3{margin:0 0 6px;font-size:16px}.role ul{margin:6px 0 0;padding-left:20px;color:var(--ink2)}
+.stop{display:grid;grid-template-columns:1fr 1.35fr;gap:36px;align-items:center;margin:44px 0}
+.stop:nth-of-type(even) .txt{order:2}
+.stop h3{font-size:21px;margin:0 0 8px;letter-spacing:-.01em}
+.stop p{color:var(--ink2);margin:0 0 12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--chip);color:var(--brand-ink);border:1px solid var(--line)}
+figure{margin:0}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:10px}
+figcaption b{color:var(--ink2)}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+.more .shot{box-shadow:0 18px 40px -28px rgba(10,42,66,.45)}
+table.caps{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table.caps th,table.caps td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.caps th{font-size:12px;color:var(--muted);letter-spacing:.06em;background:color-mix(in srgb,var(--chip) 60%,var(--surface))}
+table.caps td:first-child{font-weight:750}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.step h3{margin:0 0 8px;font-size:17px}
+pre{background:#0b1f30;color:#d7ecfa;border-radius:12px;padding:14px 16px;overflow:auto;font-size:12.5px;line-height:1.7}
+.step ol,.step ul{padding-left:20px;margin:8px 0;color:var(--ink2)}
+.prompt{background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:13px;color:var(--ink)}
+.credit{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:22px;font-size:14px;color:var(--ink2)}
+.credit b{color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:30px 0 60px;font-size:12.5px;color:var(--muted)}
+@media (max-width:860px){.meta,.personas,.stats,.steps,.more,.roles{grid-template-columns:1fr}.stop{grid-template-columns:1fr;gap:16px}.stop:nth-of-type(even) .txt{order:0}nav.links a:not(.cta){display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <!-- ブランドマーク: サンプル版の起動画面・サイドバーと同じ SVG にする。中の図形はパックに合わせて描き替える -->
+  <a class="brand" href="#"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#29b5e8"/><stop offset="1" stop-color="#1a56db"/></linearGradient></defs><rect x="1" y="1" width="38" height="38" rx="11" fill="url(#lg)"/><path d="M20 9l9.5 5.5v11L20 31l-9.5-5.5v-11z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/></svg>{{PACK}} <small>{{SUBTITLE}}</small></a>
+  <nav class="links" aria-label="ページ内リンク">
+    <a href="#walkthrough">ウォークスルー</a><a href="#capabilities">しくみ</a><a href="#start">はじめかた</a>
+    <a href="https://github.com/{{OWNER}}/{{REPO}}">GitHub</a>
+    <a class="cta" href="try/">Try it</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div class="eyebrow">{{業種}} · {{業務}} · {{主な Snowflake の機能}}</div>
+  <h1>{{1 行目：何を、}}<br><span>{{2 行目：どうするか。}}</span></h1>
+  <p class="lede">{{3〜4 文。何の例か → Snowflake の何が何を受け持つか → 架空のデータの規模とブラウザで試せること}}</p>
+  <div class="actions">
+    <a class="btn primary" href="try/">ブラウザで試す →</a>
+    <!-- 元のデモがあるとき。社員のみなら <small> に「Snowflake 社員のみ」。自作なら GitHub のリポジトリ -->
+    <a class="btn ghost" href="{{元のデモの URL}}">元のデモのコード <small>{{Snowflake-Labs など}}</small></a>
+  </div>
+  <div class="meta">
+    <div><b>前提条件</b>ブラウザだけ。アカウントもインストールも不要です</div>
+    <div><b>所要時間</b>見て回るだけなら 5〜10 分</div>
+    <div><b>費用</b>サンプル版は無料。{{DB も計算もすべてブラウザ内です}}</div>
+  </div>
+  <figure class="shot"><img src="images/{{HERO_IMAGE}}.jpg" width="1440" height="900" alt="{{画面名。写っている数字と要素を具体的に}}"></figure>
+  <p class="note"><b>合成データ・説明用のロジックです。</b>{{何が}}はすべてスクリプトで作った架空のものです。実在の企業・人物とは関係ありません。Snowflake の公式製品ではありません。</p>
+  <!-- AI を使うパックだけ -->
+  <div class="callout"><b>AI の出力はサンプルです。</b>{{Cortex AI（…）、Cortex Search、Cortex Agents}} の部分は、事前に決めたルールで作った応答で、画面に「【サンプル】」と表示します。数値はデータから計算します。「実際に LLM が答えている」とは説明しないでください。</div>
+</div>
+
+<section><div class="wrap">
+  <div class="eyebrow">課題</div>
+  <h2>{{困りごとを 1 文で。}}</h2>
+  <p class="lede">{{今どう困っているか → データと予測を同じ場所で扱えると何ができるか}}</p>
+  <div class="personas">
+    <div class="persona"><b>{{役割 1}}</b><p>「{{その人の一言}}」</p></div>
+    <div class="persona"><b>{{役割 2}}</b><p>「{{その人の一言}}」</p></div>
+    <div class="persona"><b>{{役割 3}}</b><p>「{{その人の一言}}」</p></div>
+  </div>
+  <div class="stats">
+    <!-- 数字はデータから数えたものだけ（facts スクリプトで確かめる） -->
+    <div class="stat"><div class="v">{{数字 1}}</div><p>{{何の数か。内訳}}</p></div>
+    <div class="stat"><div class="v">{{数字 2}}</div><p>{{何の数か}}</p></div>
+    <div class="stat"><div class="v">{{数字 3}}</div><p>{{何の数か}}</p></div>
+  </div>
+  <p class="note">数値はすべて、このページのサンプルデータから計算したものです。</p>
+  <div class="roles">
+    <div class="role"><h3>{{A}} が担う（{{役割}}）</h3><ul><li>{{…}}</li><li>{{…}}</li><li>{{…}}</li></ul></div>
+    <div class="role"><h3>Snowflake が担う（{{役割}}）</h3><ul><li>{{…}}</li><li>{{…}}</li><li>{{…}}</li></ul></div>
+  </div>
+</div></section>
+
+<section id="walkthrough"><div class="wrap">
+  <div class="eyebrow">ウォークスルー</div>
+  <h2>{{始まりから終わりまで}}、5 つの場面</h2>
+
+  <!-- 場面を 5 つ。左右は CSS が交互にする -->
+  <div class="stop">
+    <div class="txt">
+      <h3>{{画面名：何ができるか}}</h3>
+      <p>{{2〜4 文。誰が、どの画面で、何を押すと、何が出るか}}</p>
+      <div class="tags"><span>{{機能}}</span><span>{{手法}}</span><span>{{…}}</span></div>
+    </div>
+    <figure><div class="shot"><img src="images/{{name}}.jpg" loading="lazy" width="1440" height="900" alt="{{…}}"></div><figcaption><b>{{画面名。}}</b>{{試すときの入り方（どのロールで、何を押す）}}</figcaption></figure>
+  </div>
+
+  <h3 style="margin-top:56px">ほかの画面（全 {{N}} 画面）</h3>
+  <div class="more">
+    <figure><div class="shot"><img src="images/{{name}}.jpg" loading="lazy" width="1440" height="900" alt="{{…}}"></div><figcaption><b>{{画面名。}}</b>{{1 文}}</figcaption></figure>
+    <figure><div class="shot"><img src="images/{{name}}.jpg" loading="lazy" width="1440" height="900" alt="{{…}}"></div><figcaption><b>{{画面名。}}</b>{{1 文}}</figcaption></figure>
+    <figure><div class="shot"><img src="images/{{name}}.jpg" loading="lazy" width="1440" height="900" alt="{{…}}"></div><figcaption><b>{{画面名。}}</b>{{1 文}}</figcaption></figure>
+    <figure><div class="shot"><img src="images/{{name}}.jpg" loading="lazy" width="1440" height="900" alt="{{…}}"></div><figcaption><b>{{画面名。}}</b>{{1 文}}</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="capabilities"><div class="wrap">
+  <div class="eyebrow">しくみ</div>
+  <h2>Live 版とサンプル版</h2>
+  <p class="lede"><b>Live 版</b>は {{どこで何が動くか}}。ここで公開している<b>サンプル版</b>は、{{同じ画面を、どう差し替えてブラウザの中で動かしているか}}。</p>
+  <table class="caps">
+    <thead><tr><th>Snowflake の機能</th><th>Live 版での使い方</th><th>サンプル版での扱い</th></tr></thead>
+    <tbody>
+      <tr><td>{{機能}}</td><td>{{…}}</td><td>{{…}}</td></tr>
+      <tr><td>{{Cortex AI Functions}}</td><td>{{…}}</td><td>プロンプトに入ったデータから、事前に決めたルールで作るサンプル応答（「【サンプル】」表示）</td></tr>
+      <tr><td>{{ホスティング（App Runtime など）}}</td><td>{{…}}</td><td>GitHub Pages の静的ファイル。{{API はブラウザ内で実行}}</td></tr>
+    </tbody>
+  </table>
+  <p class="note">{{サンプル版の基準日・ログインの簡易認証など、補足}}</p>
+</div></section>
+
+<section id="start"><div class="wrap">
+  <div class="eyebrow">はじめかた</div>
+  <h2>まずブラウザで、次に手元で</h2>
+  <div class="steps">
+    <div class="step">
+      <h3>1 · アカウント不要</h3>
+      <p><a href="try/">ホストされたサンプル版</a>を開くか、同じものを手元で動かします。</p>
+      <pre>git clone https://github.com/{{OWNER}}/{{REPO}}
+cd {{REPO}}/{{app-dir}}
+npm ci &amp;&amp; npm run dev:sample</pre>
+    </div>
+    <div class="step">
+      <h3>2 · Live 版を動かす</h3>
+      <p>{{Live 版の正式なコードと手順のありか}}</p>
+      <ul><li>{{手順へのリンク}}</li><li>{{必要なエディション・権限}}</li><li>{{使い終わったら撤去（課金が続くなら必ず書く）}}</li></ul>
+    </div>
+    <div class="step">
+      <h3>3 · CoCo で自分のデータに合わせる</h3>
+      <div class="prompt">「{{自社のテーブルを、このパックのテーブルの形に合わせるビューを作って}}」</div>
+      <div class="prompt">「{{業務のルール（閾値・重み・区分）を自社に合わせて見直して}}」</div>
+      <div class="prompt">「{{予測や指標に、自社の項目を足して作り直して}}」</div>
+    </div>
+  </div>
+  <!-- 元のデモがあるとき -->
+  <div class="credit">
+    <div><b>元のデモ：{{作者のフルネーム}}（Snowflake）。</b>{{何の設計が誰のものか}}（<a href="{{元のデモの URL}}">{{リポジトリ名}}</a>、{{ライセンス}}）。この公開版では、{{ブラウザだけで動くサンプル版を加え、…}}（作成: {{作成者}}）。</div>
+  </div>
+  <p style="margin-top:22px"><a href="https://github.com/{{OWNER}}/{{REPO}}#readme">構成・サンプル版のしくみ・開発手順は README へ →</a></p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  {{元のデモ: 作者 · }}公開版: {{作成者}}（{{所属}}）· 最終確認: {{2026年12月}} · <a href="https://github.com/{{OWNER}}/{{REPO}}/blob/main/LICENSE">{{Apache 2.0}}</a><br>
+  これは説明用の例で、現状のまま提供します。Snowflake の公式製品ではなく、Snowflake サポートの対象外です。データはすべて架空です。{{実データで使う前の注意（認証・権限・セキュリティ）}}
+</div></footer>
+</body>
+</html>

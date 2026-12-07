@@ -13,8 +13,8 @@ Snowflake App Runtime のユースケースカタログです。Snowflake の中
 | `index.html`・`styles.css`・`app.js` | カタログの画面。ビルドは無く、GitHub Pages がそのまま配ります |
 | `packs.json` | パックの一覧。`app.js` の `validateCatalog()` に通らないと、カタログ全体が表示されません |
 | `assets/packs/` | カードの画像（960×600） |
-| `scripts/` | 載せる前の検査（`check-catalog.mjs`・`check-pack.mjs`）と、カードの画像づくり（`card-images.mjs`） |
-| `skills/snow-pack-submit/` | パックを載せる PR を出すまでを手伝う CoCo のスキル |
+| `scripts/` | 載せる前の検査（`check-privacy.mjs`・`check-catalog.mjs`・`check-pack.mjs`）と、カードの画像づくり（`card-images.mjs`） |
+| `skills/snow-pack-submit/` | 載せたいリポジトリを受け取り、Try it と説明ページづくりから、公開してよいかの確認、手元での検査、カタログへの反映までを進める CoCo のスキル |
 
 手元で見る: `python3 -m http.server 4391` で http://localhost:4391/ を開きます。
 

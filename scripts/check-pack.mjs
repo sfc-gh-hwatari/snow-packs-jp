@@ -1,9 +1,13 @@
-// Checks one pack before its PR: the pack page, the links on it, the browser sample (Try it), and
+// Checks one pack before it is listed: the pack page, the links on it, the browser sample (Try it), and
 // that nothing meant to stay inside Snowflake is published. Reads the pack's entry from packs.json.
-//   node scripts/check-pack.mjs <pack-id> [--deep=/path/ ...] [--no-deep]
+//   node scripts/check-pack.mjs <pack-id> [--deep=/path/ ...] [--no-deep] [--page=<url>] [--demo=<url>]
 //   e.g. node scripts/check-pack.mjs hr-intelligence --deep=/sfguide-hr-intelligence/try/attrition/
 // --no-deep says the sample has no per-screen URLs (one page), so there are no deep links to check.
-// NG fails the check (exit 1). WARN needs a reviewer's judgment: say in the PR why it is fine.
+// --page and --demo check another copy of the pages instead of the published ones, e.g. the local
+// serve-pages.mjs before the pack is published:
+//   --page=http://localhost:4390/sfguide-x/ --demo=http://localhost:4390/sfguide-x/try/ --deep=/sfguide-x/try/home/
+// Links to the pack's own repository and pages are then not checked (they may not exist yet).
+// NG fails the check (exit 1). WARN needs a person's judgment: write down why it is fine.
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,8 +17,9 @@ const args = process.argv.slice(2);
 const id = args.find((a) => !a.startsWith("--"));
 const deepLinks = args.filter((a) => a.startsWith("--deep=")).map((a) => a.slice("--deep=".length));
 const noDeep = args.includes("--no-deep");
+const option = (name) => args.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
 if (!id) {
-  console.error("usage: node scripts/check-pack.mjs <pack-id> [--deep=/path/ ...] [--no-deep]");
+  console.error("usage: node scripts/check-pack.mjs <pack-id> [--deep=/path/ ...] [--no-deep] [--page=<url>] [--demo=<url>]");
   process.exit(1);
 }
 const pack = JSON.parse(readFileSync(path.join(DIR, "packs.json"), "utf8")).find((p) => p.id === id);
@@ -22,6 +27,16 @@ if (!pack) {
   console.error(`${id} is not in packs.json`);
   process.exit(1);
 }
+const pageUrl = option("page") ?? pack.pagesUrl;
+const demoUrl = option("demo") ?? pack.demoUrl;
+const local = Boolean(option("page") || option("demo"));
+// The pack's own repository and pages: before it is published they answer 404.
+const ownRepo = (() => {
+  const m = /^https:\/\/([^.]+)\.github\.io\/([^/]+)\//.exec(pack.pagesUrl ?? "");
+  return m ? `https://github.com/${m[1]}/${m[2]}` : null;
+})();
+const own = [pack.pagesUrl, pack.demoUrl, pack.sourceUrl, ownRepo].filter(Boolean);
+const isOwn = (link) => own.some((prefix) => link === prefix || link.startsWith(prefix.endsWith("/") ? prefix : `${prefix}/`) || link.startsWith(`${prefix}#`));
 
 const results = [];
 const report = (level, msg) => results.push([level, msg]);
@@ -83,9 +98,9 @@ scan("packs.json entry", JSON.stringify(pack));
 const AI_FEATURES = ["Cortex AI Functions", "Cortex Agents", "Cortex Analyst", "Cortex Search"];
 // The page has to say that what the AI shows in the sample is canned; the wording may vary.
 const AI_NOTICE = /AI の出力はサンプル|サンプル応答|【サンプル】|「サンプル」と表示|事前に用意/;
-const page = await get(fresh(pack.pagesUrl));
+const page = await get(fresh(pageUrl));
 if (page.status !== 200) {
-  report("NG", `pack page ${pack.pagesUrl} answered ${page.status || page.error}`);
+  report("NG", `pack page ${pageUrl} answered ${page.status || page.error}`);
 } else {
   const html = page.body;
   const text = visibleText(html);
@@ -104,8 +119,12 @@ if (page.status !== 200) {
   scan("pack page", html);
 
   // Links: broken ones fail; English docs pages that have a Japanese version should link to it.
-  const links = [...new Set([...html.matchAll(/href="(https:\/\/[^"#]+)/g)].map((m) => m[1].replace(/&amp;/g, "&")))]
+  const allLinks = [...new Set([...html.matchAll(/href="(https:\/\/[^"#]+)/g)].map((m) => m[1].replace(/&amp;/g, "&")))]
     .filter((link) => !link.startsWith("https://github.com/snowflake-corp/"));
+  const links = local ? allLinks.filter((link) => !isOwn(link)) : allLinks;
+  if (links.length < allLinks.length) {
+    report("WARN", `${allLinks.length - links.length} links to the pack's own repository and pages were not checked (--page/--demo); check again after publishing`);
+  }
   let broken = 0;
   await eachLimit(links, 6, async (link) => {
     let res = await get(link, "HEAD");
@@ -122,21 +141,25 @@ if (page.status !== 200) {
 
 // ---------- Try it ----------
 
-if (!pack.demoUrl) {
+if (!demoUrl) {
   report("WARN", "no demoUrl: the card shows no Try it button");
 } else {
-  const demo = await get(fresh(pack.demoUrl));
+  const demo = await get(fresh(demoUrl));
   if (demo.status !== 200 || !/<script/i.test(demo.body)) {
-    report("NG", `Try it ${pack.demoUrl} answered ${demo.status || demo.error}${demo.status === 200 ? " without any script" : ""}`);
+    report("NG", `Try it ${demoUrl} answered ${demo.status || demo.error}${demo.status === 200 ? " without any script" : ""}`);
   } else {
     report("OK", "Try it loads");
     scan("Try it", demo.body);
   }
   // A deep link must open the sample itself: 200, or the 404 page that GitHub Pages serves from the
   // root of the publishing folder (docs/404.html) when that page is the sample app.
-  const { origin, pathname } = new URL(pack.demoUrl);
+  const { origin, pathname } = new URL(demoUrl);
   const appScript = new RegExp(`<script[^>]+src="[^"]*${escapeRe(pathname)}`, "i");
   for (const deep of deepLinks) {
+    if (!deep.startsWith(pathname)) {
+      report("WARN", `deep link ${deep} is outside the sample (${pathname}); give a screen under it`);
+      continue;
+    }
     const res = await get(fresh(new URL(deep, origin).href));
     if (res.status === 200 || (res.status === 404 && appScript.test(res.body))) report("OK", `deep link ${deep} opens the sample`);
     else report("NG", `deep link ${deep} answered ${res.status || res.error} without the sample (is docs/404.html the sample app?)`);
@@ -148,5 +171,5 @@ if (!pack.demoUrl) {
 
 for (const [level, msg] of results) console.log(`${level.padEnd(4)} ${msg}`);
 const count = (level) => results.filter((r) => r[0] === level).length;
-console.log(`${id}: ${count("NG")} NG, ${count("WARN")} WARN, ${count("OK")} OK`);
+console.log(`${id}${local ? " (local copy)" : ""}: ${count("NG")} NG, ${count("WARN")} WARN, ${count("OK")} OK`);
 process.exit(count("NG") ? 1 : 0);

@@ -1,152 +1,200 @@
 ---
 name: snow-pack-submit
-description: Lists a pack in the Snow Packs Japan catalog (snow-packs-jp). Use when someone wants to add, submit or publish a pack to the catalog, or update an existing pack's catalog entry. Runs the catalog's checks, writes the packs.json entry and card images, walks through what has to be confirmed by a person, then pushes to main (with push access) or opens a pull request. Changes only the catalog part: packs.json and the pack's card images.
+description: Builds and lists a pack in the Snow Packs Japan catalog (snow-packs-jp). Use when someone wants to turn a demo app into a pack, add or submit a pack to the catalog, build a browser-only sample (Try it) or a Japanese pack page for one, or update an existing pack. Asks which repository to list, sizes up what is missing, builds the sample and the pack page, checks that no customer names or personal data are published, runs everything locally, and then pushes to main (with push access) or opens a pull request.
 ---
 
-# パックをカタログに載せる（snow-pack-submit）
+# パックを作ってカタログに載せる（snow-pack-submit）
 
-Snow Packs Japan のカタログ（`sfc-gh-hwatari/snow-packs-jp`）にパックを載せるまでを手伝う。
-**決まりはカタログのリポジトリの `CONTRIBUTING.md` にある。始める前に必ず読み、このスキルに書き写さない。**
-検査はリポジトリの `scripts/` を使う（誰が載せても同じ検査になるように）。
+Snow Packs Japan（Snowflake App Runtime のユースケースカタログ）に、デモアプリをパックにして載せるまでを
+手伝う。1 パック = 1 つの公開リポジトリで、中身は 3 つ。
+
+| 部品 | 場所 | 役割 |
+| --- | --- | --- |
+| サンプル版（Try it） | `docs/try/` | 元のアプリの画面を、Snowflake なしでブラウザだけで動かす静的ビルド |
+| 説明ページ | `docs/index.html` | 日本語。課題・ウォークスルー・Live 版とサンプル版の違い・はじめかた・クレジット |
+| カタログ掲載 | カタログの `packs.json` と `assets/packs/<id>-*.jpg` | カードと 960×600 の画像。Try it と View pack のリンク |
+
+**決まりの正本はカタログのリポジトリの `CONTRIBUTING.md`。始める前に読み、このスキルに書き写さない。**
+検査と画像づくりはカタログの `scripts/` を使う（誰が載せても同じ検査になるように）。
+このスキルの `references/` と `assets/` は、作り方の控えと雛形。
 
 - 応答は日本語。AI コーディングエージェントは「CoCo」と書く
-- **変えるのはカタログの部分だけ: `packs.json` と `assets/packs/<id>-*.jpg`。** 画面（`index.html`・`styles.css`・
-  `app.js`）・検査（`scripts/`）・スキル（`skills/`）・文書は触らない。変えたいことがあれば、メンテナーへの
-  相談（issue か PR）としてユーザーに伝える
-- push の権限があれば `main` に push、無ければ PR。どちらも検査を通してから。**force push はしない**（他の人の変更が消える）
-- カタログのリポジトリは公開。commit メッセージや PR の本文に社内の情報（社内の URL・メールアドレス・顧客名）を書かない
-- 外に出る操作（push・PR の作成）の前は必ず止まって、ユーザーの了承を得る
+- **カタログで変えるのは `packs.json` と `assets/packs/<id>-*.jpg` だけ。** カタログの画面（`index.html`・
+  `styles.css`・`app.js`）・検査（`scripts/`）・スキル（`skills/`）・文書は触らない。変えたいことがあれば、
+  メンテナーへの相談（issue か PR）としてユーザーに伝える
+- **実在の顧客名・個人名・実データを見つけたら、その場で止めてユーザーに伝える**
+- 外に出る操作（リポジトリの公開・push・PR の作成）の前は必ず止まって、ユーザーの了承を得る。
+  **force push はしない**
+- 公開リポジトリなので、commit メッセージや PR の本文にも社内の情報（社内の URL・メールアドレス・顧客名）を書かない
+- 長い処理（ビルド・検査・スクリーンショット）は `run_in_background`。待つあいだに別の作業を進め、節目ごとに
+  1 行で状況を伝える。黙って 10 分以上経たない
+- 作業用のファイルは、名前のかぶらないフォルダ（例 `/tmp/pack-<id>/`）に置く。リポジトリに作らない
 
-## Step 1 — 前提を確かめる
+## Step 0 — どのリポジトリを載せるか聞く
 
-ユーザーに次を聞くか、パックのリポジトリから読み取る。足りなければ、ここで止まって先に直してもらう。
+**ここから始める。** `ask_user_question` で聞く。
 
-| 確かめること | 見方 |
-| --- | --- |
-| パックのリポジトリが公開で、GitHub Pages が出ている | 説明ページ（`https://<owner>.github.io/<repo>/`）が 200 |
-| サンプル版（Try it）があるか | `docs/try/` と `https://<owner>.github.io/<repo>/try/`。無ければ説明ページだけで載せる（Try it は出ない） |
-| パック側の検査が済んでいる | サンプル版の全画面でエラーが出ない、奥の画面の URL を直接開ける。パックの `tools/`（smoke・deeplink）の結果をもらう |
-| 他の人のデモが元か | 元の作者・リポジトリ・ライセンス。作者の了承を得ているか |
+- **どのリポジトリをカタログに載せますか？**（GitHub の URL か、手元のパス）
+- 元のデモが他の人のものなら、**作者の了承を得ていますか？**（ライセンスも見る）
 
-## Step 2 — カタログを用意する
+手元に無ければ clone する。すでにパックの形（`docs/index.html` と `docs/try/`）があるなら、Step 1 を短く済ませて
+Step 4 へ進んでよい。
+
+## Step 1 — 読んで見立てる（止まる）
+
+リポジトリを読み、次を数える。
+
+1. 画面の数と API ルートの数（`app/api/**/route.ts` など）
+2. DB（Snowflake の SQL か、Postgres か、無し）
+3. データの作り方（生成スクリプト、SQL の `GENERATOR`、実データ）
+4. AI・Cortex の呼び出し箇所（`AI_COMPLETE`、Cortex Search、Agents、Analyst）
+5. ライセンスと公開範囲、実在の社名・人名・顧客名があるか
+6. すでにある部品（説明ページ・サンプル版・README・スクリーンショット・GitHub Pages）
+
+`references/sample-mode.md` の判定表で方式を選ぶ（A 合成 API ／ B 元の API をブラウザで ／ C 1 から作る）。
+
+**ここは必ず止まる。** 次を `ask_user_question` で決める。
+
+- パック名と `id`（kebab-case。リポジトリ名は `sfguide-<name>`）
+- 方式（A・B・C）と、作るもの・見込み
+- App Runtime のユースケースとして説明できるか（Streamlit だけのデモなど、外れるものは載せるか聞く）
+- 名前を変えるか（架空の社名が実在の会社とぶつかるなら変える。`web_search` で確かめる）
+
+元のデモが社員のみのリポジトリなら、公開してよいかの判断はユーザーに委ねる。
+
+## Step 2 — パックのリポジトリを用意する
+
+`references/repo-layout.md` の形にする。他の人のデモなら、使う人のアカウントに写す（作者の了承が前提）。
+
+- 元のディレクトリ名・ファイル名は変えない。写したときの元のコミットを控える（クレジットに書く）
+- 元の README は `LIVE_SETUP.md`、元の `docs/` は `guide/` に移す（Pages の `docs/` と衝突するため）
+- `LICENSE`（元のライセンス。無ければ Apache 2.0）、元にあれば `LEGAL.md`
+- `.gitignore` に `node_modules/`、`.venv/`、`sample-data/.work/`、`.env*`
+- 秘密情報（接続情報・トークン・アカウント名）は持ち込まない
+
+GitHub のリポジトリはまだ作らない（Step 6）。
+
+## Step 3 — 足りない部品を作る
+
+足りないものだけ作る。`references/sample-mode.md` と `references/pack-page.md` を読む。
+
+1. **サンプル版**（`docs/try/`、`docs/404.html`）: `NEXT_PUBLIC_SAMPLE_MODE=1` のときだけサンプル版。
+   Live 版のビルドと動きは変えない。AI の出力はサンプル応答にし、画面に「【サンプル】」と出す。
+   データは固定シードで毎回同じにする。画面に「サンプル版」の案内を出す
+2. **検査の道具**: このスキルの `assets/tools/*` をパックの `tools/` に写し、`pack.config.mjs` を書き換える。
+   `scripts/serve-pages.mjs` も `tools/` に写す
+3. **スクリーンショット**: `tools/capture-screenshots.mjs` で 1440×900 の JPEG を `docs/images/` に。
+   撮ったら全部 read で開いて見る
+4. **説明ページ**（`docs/index.html`）: `assets/pack-page.html` を雛形にする。`{{OWNER}}` などの差し込み欄を
+   埋める。必ず入れる言葉（`CONTRIBUTING.md` の「2. 公開してよいか」）を入れる
+5. **README**: `assets/README.template.md` を雛形にする。**README の手順だけで手元で動く**ようにする
+
+**全画面でエラーがゼロになったら、見た目を作り込む前に一度見せる**（URL とスクリーンショット 2〜3 枚）。
+時間がかかりそうなら、説明ページとカタログを先に出してよい（`demoUrl` を省けば Try it は出ない）。
+
+## Step 4 — 公開してよいかを確かめる（止まる）
+
+`references/privacy-check.md` のとおり。
 
 ```bash
-gh auth status                                                     # 使うアカウントを確かめる
-gh api repos/sfc-gh-hwatari/snow-packs-jp --jq .permissions.push  # true なら main に push、false なら fork して PR
+node <カタログ>/scripts/check-privacy.mjs <repo>
 ```
 
-- push できる: `git clone https://github.com/sfc-gh-hwatari/snow-packs-jp.git`（手元にあれば `git switch main && git pull --rebase`）
-- push できない: `gh repo fork sfc-gh-hwatari/snow-packs-jp --clone` して、ブランチを作る: `git switch -c pack/<id>`
-- `git status --short` を見る。自分のものでない変更があれば触らない（そのままでは commit に混ざるので、ユーザーに伝える）
-- `id` は kebab-case。`sfguide-` は付けない
+1. NG（パスワード・トークン・鍵）は消す
+2. WARN（会社らしい名前・人名らしいもの・メール・電話番号・社内の URL）は 1 つずつ判断する。
+   架空の名前は `web_search` で実在とぶつからないか調べる。問題なしとしたものは `--allow` に足して検査し直す
+3. **残りをユーザーに 1 つずつ聞く**（`CONTRIBUTING.md` の「2. 公開してよいか」）。
+   実在の顧客名・実データが見つかったら、ここで止める
 
-## Step 3 — 項目を書く
+## Step 5 — ローカルで起動して確かめる
 
-1. 画像を作る。パックの `docs/images`（1440×900）から 6〜7 枚を選ぶ。1 枚目がカードの表紙
-
-   ```bash
-   node scripts/card-images.mjs <パックのリポジトリ>/docs/images <id> <画像名1> <画像名2> ...
-   ```
-
-   作った画像は read で開いて見る（空の表・読み込み中・エラーが写っていないこと）
-2. `packs.json` の末尾に 1 件追記する。キーと書き方は `CONTRIBUTING.md` の「5. カタログの項目」。
-   既存の項目は並べ替えたり書き換えたりしない
-   - `title`・`summary`・`tags` は説明ページから起こし、ユーザーに見せて直してもらう
-   - `industry`・`outcome` は選択肢から選ぶ。迷ったらユーザーに聞く
-   - `alt` は画面名と、写っている数字・要素を具体的に（画像を見て書く）
-
-## Step 4 — 検査する
+`references/verification.md` のとおり。**手元の確認は `serve-pages.mjs`**（`npx serve` は 404 の扱いが
+GitHub Pages と違い、奥の URL の不具合を見逃す）。
 
 ```bash
+cd <repo>/<app-dir> && npm run build:try
+node <repo>/tools/serve-pages.mjs <repo>/docs <repo-name> 4390   # run_in_background で
+cd <repo>/tools && npm install                                   # 初回だけ
+node smoke.mjs        # 全画面 × 全ロール。all screens clean になること
+node deeplink.mjs     # 奥の画面の URL を直接開ける
+node <カタログ>/scripts/check-pack.mjs <id> --page=http://localhost:4390/<repo-name>/ \
+  --demo=http://localhost:4390/<repo-name>/try/ --deep=/<repo-name>/try/<奥の画面>/
+```
+
+そのあとカタログに項目を作り、手元のカタログで見る。
+
+```bash
+cd <カタログ> && git status --short      # 自分のものでない変更があれば触らない
+git switch main && git pull --rebase    # push の権限が無ければ fork して pack/<id> ブランチ
+node scripts/card-images.mjs <repo>/docs/images <id> <画像名1> <画像名2> ...
+# packs.json の末尾に 1 件追記（CONTRIBUTING.md の「5. カタログの項目」）
 node scripts/check-catalog.mjs --online
-node scripts/check-pack.mjs <id> --deep=/<リポジトリ名>/try/<奥の画面>/ [--deep=...]
-#   画面ごとの URL が無い（1 枚のページで動く）サンプル版は --no-deep
+python3 -m http.server 4391             # run_in_background で。http://localhost:4391/?pack=<id>
 ```
 
-- `--deep` には、パックの実際の画面の URL を 1〜3 個渡す（ログイン後の画面など、いちばん奥のもの）
-- **NG** は直してから先へ進む。パック側の問題（説明ページ・サンプル版）なら、パックのリポジトリで直して
-  Pages に出してから検査し直す
-- **WARN** は直すか、「なぜ問題ないか」を commit メッセージ（PR なら本文）に書く。理由はユーザーと決める。
-  迷うものはメンテナーに相談するよう勧める
+カードと詳細のスクリーンショットを撮り、ユーザーに見せる。NG があれば直して、ここをやり直す。
 
-## Step 5 — 人が見る項目をユーザーと確かめる
+## Step 6 — 公開する（止まる）
 
-検査では見られないことを、`CONTRIBUTING.md` の「2. 公開してよいか」に沿って 1 つずつ聞く。
-**ここは必ず止まる。** 答えは Step 7 の確認の一覧と、PR なら「確かめたこと」に書く。
+`references/publish.md` のとおり。**push の前に毎回止まって了承を得る。**
 
-- 実在の顧客名・個人名・実データが入っていないか。架空の社名が実在の会社とぶつからないか（`web_search` で調べる）
-- 社員のみに共有されている素材を使っていないか。使うなら、持ち主に公開の了承を得たか
-- 他の人のデモが元なら、作者の了承とクレジット・ライセンス
-- App Runtime のユースケースとして説明できるか
+1. パックのリポジトリを公開（`gh repo create … --public`）して push
+2. GitHub Pages を `main` / `/docs` で有効にし、ビルドが終わるのを待つ
+3. 本番の URL で `check-pack.mjs`・`smoke.mjs`・`deeplink.mjs` を回す
+4. カタログに出す。変わったファイルが `packs.json` とそのパックの画像だけかを確かめ、確認の一覧
+   （`.github/pull_request_template.md` の項目）と検査の結果を見せてから、`main` に push（権限が無ければ PR）
 
-## Step 6 — 手元で見る
+## Step 7 — 本番で確かめて報告する
 
-```bash
-python3 -m http.server 4391     # カタログのリポジトリで。run_in_background で動かす
-```
-
-`http://localhost:4391/?pack=<id>` を開き、カード・詳細・画像・リンク・Try it を確かめる。
-カードと詳細のスクリーンショットを撮り、ユーザーに見せる（PR なら PR にも付ける）。
-
-## Step 7 — 出す
-
-1. 変わったファイルを確かめる。`packs.json` と `assets/packs/<id>-*.jpg` だけであること。ほかがあれば止まる
-
-   ```bash
-   git status --short
-   ```
-
-2. そのファイルだけを add して commit する: `git add packs.json assets/packs/<id>-*.jpg`
-   （メッセージは英語。例: `List HR Intelligence (HR evaluation, attrition and transfer) with its browser-only sample`。
-   WARN を問題なしとしたなら、その理由も本文に書く）
-3. 確認の一覧をユーザーに見せる: `.github/pull_request_template.md` の項目（公開してよいか・パックの要件）を
-   埋めたものと、検査の結果。**了承を得てから**次へ進む
-4. 出す
-   - push できるとき: 他の人の変更を取り込んでから、もう一度検査して push する
-
-     ```bash
-     git pull --rebase
-     node scripts/check-catalog.mjs --online
-     git push origin main
-     ```
-
-     `git pull --rebase` で `packs.json` がぶつかったら、両方の項目を残して直し、`git add packs.json &&
-     git rebase --continue` のあと検査し直す
-   - push できないとき: PR を出す。本文はテンプレートを埋め、検査の出力をそのまま貼る
-
-     ```bash
-     git push -u origin pack/<id>
-     gh pr create --repo sfc-gh-hwatari/snow-packs-jp --title "List <パック名>" --body-file <本文のファイル>
-     ```
-
-     PR の URL をユーザーに伝える。レビューで直しを頼まれたら、同じブランチに commit して push する
-
-## Step 8 — 本番で確かめる
-
-- `main` に入ったら（push か merge）、`node scripts/check-catalog.mjs --online` と、本番のカタログ
-  `https://sfc-gh-hwatari.github.io/snow-packs-jp/?pack=<id>&v=<時刻>` でカードと詳細を確かめる
-  （GitHub Pages のキャッシュで、最大 10 分ほど古い表示が残る）
-- カタログが表示されなくなったら、すぐにその commit を `git revert` して push する（force push はしない）
-- 直すのはパックの持ち主。壊れたら issue で知らせが来る
+- 説明ページ・Try it・奥の画面の URL・カタログのカードと詳細を、本番の URL で確かめる
+  （Pages のキャッシュで最大 10 分ほど古い表示が残る。`?v=<時刻>` を付ける）
+- カタログが表示されなくなったら、その commit を `git revert` して push する
+- 報告は短く。公開 URL 3 つ（説明ページ・Try it・カタログ）、確かめたこと、残課題
+- 新しいつまずきがあれば、`references/gotchas.md` に足す PR をメンテナーに出すことを提案する
 
 ## 止まる場所
 
 | 場所 | 理由 |
 | --- | --- |
-| Step 1 で前提が足りないとき | パックが公開されていないと、カタログの検査が通らない |
-| Step 5 | 公開してよいかは、検査では決められない |
-| Step 7 でカタログ以外のファイルが変わっているとき | 載せる人が変えてよいのはカタログの部分だけ |
-| Step 7 の push・PR の前 | main に入ると数分で公開される。PR も公開される |
+| Step 0 | どのリポジトリを載せるかは、本人しか知らない |
+| Step 1 の見立て | 方式・名前・公開範囲で作業量が大きく変わる |
+| Step 3 の途中経過 | 見た目を作り込む前に、方向が合っているかを見てもらう |
+| Step 4 | 公開してよいかは、検査では決められない |
+| 実在の顧客名・実データを見つけたとき | 公開できない。判断はユーザー |
+| Step 5 でカタログ以外のファイルが変わっているとき | 載せる人が変えてよいのはカタログの部分だけ |
+| Step 6 の push の前 | 公開は外に出る。`main` に入ると数分でカタログに出る |
 
-検査・画像づくり・手元での確認の前には止まらない（何度やってもよい）。
+ビルド・検査・スクリーンショットの撮り直しの前には止まらない（何度やってもよい）。
+
+## 部品の一覧
+
+| 場所 | 中身 |
+| --- | --- |
+| `references/sample-mode.md` | 方式 A・B・C の選び方と作り方、写すファイル |
+| `references/repo-layout.md` | リポジトリの形、元のコードの扱い、commit |
+| `references/pack-page.md` | 説明ページ・README の構成、必ず入れる言葉、文章の決まり |
+| `references/verification.md` | 検査の回し方と合格の条件、報告の形 |
+| `references/privacy-check.md` | 公開してよいかの確かめ方（自動の検査と人の判断） |
+| `references/publish.md` | リポジトリの公開・Pages・カタログへの反映、直すとき |
+| `references/gotchas.md` | 症状別のつまずき集 |
+| `assets/pack-page.html`、`assets/README.template.md` | 説明ページと README の雛形 |
+| `assets/tools/` | Playwright の検査（smoke・deeplink・capture）。設定は `pack.config.mjs` |
+| `scripts/serve-pages.mjs` | `docs/` を GitHub Pages と同じように配る（404 の扱いも同じ） |
+| `scripts/write-404.mjs` | `docs/404.html` を作る（`--app` でサンプル版そのもの） |
+
+カタログのリポジトリ側: `CONTRIBUTING.md`（決まり）、`.github/pull_request_template.md`（確認の一覧）、
+`scripts/{check-catalog,check-pack,check-privacy,card-images}.mjs`（検査と画像づくり）。
 
 ## つまずいたとき
 
+`references/gotchas.md` に症状別の対処がある。よく出るのは次のとおり。
+
 | 症状 | 原因と対処 |
 | --- | --- |
+| 奥の画面の URL が GitHub の 404 | `docs/404.html` がない。Pages は公開フォルダ直下の 404.html しか使わない |
+| `next/link`・`next/navigation` の差し替えが効かない | Turbopack は alias できない。`next build --webpack` |
+| webpack で `pageExtensions.flatMap is not a function` | `pageExtensions` が 1 つ。2 つにする |
 | カタログが真っ白 | `packs.json` が `validateCatalog()` に通らない。`check-catalog.mjs` を通す |
-| 奥の画面の URL が GitHub の 404 | パックの `docs/404.html` がない。GitHub Pages は公開フォルダ直下の 404.html しか使わない |
-| push が 403 | 書き込めないアカウント。fork して PR を出す |
-| push が rejected（non-fast-forward） | 先に別の人が push した。`git pull --rebase` → 検査 → push。force push はしない |
-| `card-images.mjs` が動かない | macOS の `sips` を使う。macOS 以外では 960×600 の JPEG を別の方法で作り、`check-catalog.mjs` で寸法を確かめる |
+| push が 403 | 書き込めないアカウント。`gh auth status` で確かめ、`gh auth switch` で切り替える。無ければ fork して PR |
+| push が rejected（non-fast-forward） | 先に別の人が push した。`git pull --rebase` → 検査 → push |
 | 本番が古いまま | GitHub Pages のキャッシュ。`?v=<時刻>` を付けて開く |

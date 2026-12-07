@@ -1,8 +1,10 @@
 # Snow Packs Japan にパックを載せる
 
 この文書は、カタログ（https://sfc-gh-hwatari.github.io/snow-packs-jp/ ）にパックを載せるときの決まりです。
-push の権限があれば `main` に直接、無ければ PR で載せられます。載せる前の検査は、提出用のスキル
-[`snow-pack-submit`](skills/snow-pack-submit/SKILL.md) がまとめて回します（[9. スキルの入れ方](#9-スキルの入れ方)）。
+push の権限があれば `main` に直接、無ければ PR で載せられます。提出用のスキル
+[`snow-pack-submit`](skills/snow-pack-submit/SKILL.md) を呼ぶと、載せたいリポジトリを聞いてから、足りない部品（Try it と
+説明ページ）づくり、公開してよいかの確認、手元での起動と検査、カタログへの反映までを順に進めます
+（[9. スキルの入れ方](#9-スキルの入れ方)）。
 
 このリポジトリは公開です。commit メッセージや PR の本文・コメントにも、社内の情報を書かないでください。
 
@@ -92,16 +94,19 @@ push の権限があれば `main` に直接、無ければ PR で載せられま
 
 ## 6. 載せる流れ
 
-1. パックのリポジトリを公開し、GitHub Pages（`main` の `/docs`）を有効にする
-2. 提出用のスキル `snow-pack-submit` を使う。手で行うときは次のとおり
-   1. カタログを最新にする: `git pull --rebase`（push の権限が無ければ fork して、ブランチ `pack/<id>` を作る）
-   2. 画像を作る: `node scripts/card-images.mjs <パック>/docs/images <id> <画像名1> <画像名2> ...`
-   3. `packs.json` に追記する（5 のとおり）
-   4. 検査する（7 のとおり）
-   5. 手元で見る: `python3 -m http.server 4391` で `http://localhost:4391/?pack=<id>` を開き、カード・詳細・
+1. 提出用のスキル `snow-pack-submit` を呼び、載せたいリポジトリを伝える。スキルが、足りない部品（サンプル版と
+   説明ページ）を作り、公開してよいかを確かめ、手元で起動して検査し、パックのリポジトリを公開して
+   （GitHub Pages は `main` の `/docs`）、カタログに出すまでを順に進めます
+2. 手で行うときは次のとおり（パックはすでに公開してあるものとします）
+   1. パックを確かめる: `node scripts/check-privacy.mjs <パックのリポジトリ>`（7 のとおり）
+   2. カタログを最新にする: `git pull --rebase`（push の権限が無ければ fork して、ブランチ `pack/<id>` を作る）
+   3. 画像を作る: `node scripts/card-images.mjs <パック>/docs/images <id> <画像名1> <画像名2> ...`
+   4. `packs.json` に追記する（5 のとおり）
+   5. 検査する（7 のとおり）
+   6. 手元で見る: `python3 -m http.server 4391` で `http://localhost:4391/?pack=<id>` を開き、カード・詳細・
       画像・リンク・Try it を確かめる
-   6. 変わったファイルが `packs.json` と `assets/packs/<id>-*.jpg` だけか確かめる（`git status --short`）
-   7. 出す
+   7. 変わったファイルが `packs.json` と `assets/packs/<id>-*.jpg` だけか確かめる（`git status --short`）
+   8. 出す
       - push の権限があるとき: commit して `git pull --rebase` し、もう一度 `check-catalog.mjs` を通してから
         `git push origin main`
       - 無いとき: fork のブランチを push して PR を出す。本文はテンプレートを埋め、検査の出力をそのまま貼る
@@ -113,20 +118,28 @@ push の権限があれば `main` に直接、無ければ PR で載せられま
 ## 7. 検査
 
 ```bash
+node scripts/check-privacy.mjs <パックのリポジトリ>                          # 公開してよいかの候補
 node scripts/check-catalog.mjs --online
 node scripts/check-pack.mjs <id> --deep=/<リポジトリ名>/try/<奥の画面>/    # 画面ごとの URL が無いなら --no-deep
+# 公開前に手元の配信で確かめるとき: --page=http://localhost:4390/<リポジトリ名>/ --demo=http://localhost:4390/<リポジトリ名>/try/
 ```
 
+- `check-privacy.mjs`: パックのリポジトリの文字のファイル（説明ページ・README・コード・サンプルのデータ）から、
+  秘密情報（NG）と、会社らしい名前・人名らしいもの・メールアドレス・電話番号・郵便番号・12 桁の番号・社内の URL
+  （WARN）を洗い出す。確かめ終えた架空の名前は `--allow=名前1,名前2` で外して見直す
 - `check-catalog.mjs`: `packs.json` の形（`validateCatalog()` と同じ規則）、画像が 960×600 か、各ページが 200 か
 - `check-pack.mjs`: 説明ページ（`lang`・節・必ず入れる言葉・「CoCo」の表記・クレジット）、リンク切れ、
-  日本語版があるのに英語版へのリンク、Try it が開けるか、奥の画面の URL、社内の情報や秘密情報が入っていないか
+  日本語版があるのに英語版へのリンク、Try it が開けるか、奥の画面の URL、社内の情報や秘密情報が入っていないか。
+  `--page`・`--demo` を付けると、公開前の手元のコピーで同じ検査をする（パック自身のリポジトリへのリンクは
+  公開後に確かめ直す）
 
 結果の見方:
 
 - **NG**: 直すまで載せません
-- **WARN**: 載せる人が確かめて、問題ない理由を commit メッセージか PR に書きます。迷ったらメンテナーに相談してください
-- 検査が見ないもの（載せる人が確かめます。PR ならレビューでも見ます）: 公開してよいか（2）、文章（3）、
-  App Runtime の事例として成り立つか、画面の見た目、パック側の全画面の検査の結果
+- **WARN**: 載せる人が確かめて、問題ない理由を commit メッセージか PR に書きます。架空の名前は、実在の会社や人と
+  ぶつからないか検索して確かめます。迷ったらメンテナーに相談してください
+- 検査が見ないもの（載せる人が確かめます。PR ならレビューでも見ます）: 公開してよいか（2。検査は候補を出すだけです）、
+  文章（3）、App Runtime の事例として成り立つか、画面の見た目、スクリーンショットに写った名前、パック側の全画面の検査の結果
 
 ## 8. 公開したあと
 
