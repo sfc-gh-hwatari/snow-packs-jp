@@ -206,5 +206,77 @@
     "sourceUrl": "https://github.com/sfc-gh-hwatari/sfguide-hr-intelligence",
     "author": "Ryu Yoshida",
     "updated": "2026-12"
+  },
+  {
+    "id": "sales-navi",
+    "title": "営業ナビ：Outlook 連携の営業管理",
+    "summary": "Outlook のメールと予定を Snowflake に取り込み、AI で案件に紐付けて、提案から成約後までの案件管理を支える営業アプリの例です。未返信や期限切れの約束、AI のステージ提案を毎朝の打ち手にまとめ、返信案と商談の準備メモもその場で作れます。",
+    "industry": "業種共通",
+    "function": "営業・案件管理",
+    "outcome": "efficiency",
+    "features": [
+      "Cortex AI Functions",
+      "Snowflake Scripting",
+      "App Runtime"
+    ],
+    "featuresNote": "サンプル版はブラウザだけで動きます（データは架空、AI の出力は Live 版で一度生成した結果を記録したサンプル）。Snowflake 上で動く Live 版の SQL とアプリも、同じリポジトリにあります。",
+    "tags": [
+      "営業",
+      "法人営業",
+      "SFA",
+      "CRM",
+      "案件管理",
+      "パイプライン",
+      "商談",
+      "Outlook",
+      "メール",
+      "予定",
+      "返信案",
+      "準備メモ",
+      "ステージ管理",
+      "営業日報",
+      "AI_CLASSIFY",
+      "AI_EXTRACT",
+      "AI_COMPLETE",
+      "Cortex AI Functions",
+      "App Runtime",
+      "Next.js"
+    ],
+    "setup": "local",
+    "images": [
+      {
+        "src": "assets/packs/sales-navi-1.jpg",
+        "alt": "今日：6 件の打ち手（未返信 4・約束の抜け 2・ステージ提案 3・リスク高 2）を取引先ごとに並べ、AI が考えた次にやることを添える（架空データ）"
+      },
+      {
+        "src": "assets/packs/sales-navi-2.jpg",
+        "alt": "Outlook 受信トレイ：新着メールを取り込み、AI が案件に紐付けて温度感・次にやること・更新後の気づき（提案→失注の提案など）を出す"
+      },
+      {
+        "src": "assets/packs/sales-navi-3.jpg",
+        "alt": "案件詳細：AI のステージ提案（提案→稟議・最終調整）を、根拠になったメールの記述とあわせて承認する"
+      },
+      {
+        "src": "assets/packs/sales-navi-4.jpg",
+        "alt": "返信案：未返信のメールに、案件の状況を踏まえた下書きを作る（【サンプル】と表示）"
+      },
+      {
+        "src": "assets/packs/sales-navi-5.jpg",
+        "alt": "商談の準備メモ：これまでの経緯・参加者と役割・今回確認したいことを 1 枚にまとめる（【サンプル】と表示）"
+      },
+      {
+        "src": "assets/packs/sales-navi-6.jpg",
+        "alt": "パイプライン：進行中 8 件・合計 1 億 5,000 万円をステージごとに並べ、AI の提案がある 3 件に印を付ける"
+      },
+      {
+        "src": "assets/packs/sales-navi-7.jpg",
+        "alt": "メールの詳細：AI が読み取った取引先・案件・分類・温度感・顧客の要望・次のアクション・決裁者"
+      }
+    ],
+    "pagesUrl": "https://sfc-gh-hwatari.github.io/sfguide-sales-navi/",
+    "demoUrl": "https://sfc-gh-hwatari.github.io/sfguide-sales-navi/try/",
+    "repoUrl": "https://github.com/sfc-gh-hwatari/sfguide-sales-navi",
+    "author": "Hiroki Watari",
+    "updated": "2026-12"
   }
 ]
