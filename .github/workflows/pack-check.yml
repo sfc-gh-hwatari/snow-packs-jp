@@ -1,0 +1,33 @@
+name: Weekly pack check
+
+# 毎週、全パックの説明ページ・リンク・Try it を確かめる（CONTRIBUTING.md の 11・14）。
+# NG があれば落ちる。メンテナーが持ち主に issue で知らせる。
+on:
+  schedule:
+    - cron: "0 0 * * 1"  # 毎週月曜 9:00（日本時間）
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  packs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Catalog and pages
+        run: node scripts/check-catalog.mjs --online
+      - name: Every pack
+        # 奥の画面の URL は packs.json に無いので、ここでは見ない（--no-deep）。載せるときに --deep で確かめる
+        run: |
+          status=0
+          for id in $(node -e 'console.log(require("./packs.json").map((p) => p.id).join(" "))'); do
+            echo "::group::$id"
+            node scripts/check-pack.mjs "$id" --no-deep || status=1
+            echo "::endgroup::"
+          done
+          exit $status

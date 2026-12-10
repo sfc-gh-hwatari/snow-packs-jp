@@ -1,5 +1,7 @@
 # リポジトリの形
 
+> 形の正本はカタログの `TEMPLATE.md`（「リポジトリの形」「各トピックの置き場所」）。ここは作業の控え。食い違ったら TEMPLATE.md に従う。`sql/cleanup.sql` と `data/README.md` も置く（CONTRIBUTING.md の 7）。
+
 1 パック = 1 リポジトリ `<owner>/sfguide-<name>`（公開。`<owner>` は使う人の GitHub アカウント）。GitHub Pages は `main` の `/docs`。
 
 ```

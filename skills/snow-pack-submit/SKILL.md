@@ -14,7 +14,10 @@ Snow Packs Japan（Snowflake App Runtime のユースケースカタログ）に
 | 説明ページ | `docs/index.html` | 日本語。課題・ウォークスルー・Live 版とサンプル版の違い・はじめかた・クレジット |
 | カタログ掲載 | カタログの `packs.json` と `assets/packs/<id>-*.jpg` | カードと 960×600 の画像。Try it と View pack のリンク |
 
-**決まりの正本はカタログのリポジトリの `CONTRIBUTING.md`。始める前に読み、このスキルに書き写さない。**
+**決まりの正本はカタログのリポジトリの `CONTRIBUTING.md`（Must・Should・Must not）と `TEMPLATE.md`（リポジトリの形、
+README・説明ページ・BUILD-GUIDE の構成、各トピックの置き場所）。始める前に両方読み、このスキルに書き写さない。**
+このスキルと食い違ったら、正本に従う。新規のパックは Must を全部満たす。経過措置の対象（既存のパック）を
+直すときは、新しい Must をできるだけ満たし、満たせないものを commit メッセージか PR に書く。
 検査と画像づくりはカタログの `scripts/` を使う（誰が載せても同じ検査になるように）。
 このスキルの `references/` と `assets/` は、作り方の控えと雛形。
 
@@ -57,7 +60,9 @@ Step 4 へ進んでよい。
 
 - パック名と `id`（kebab-case。リポジトリ名は `sfguide-<name>`）
 - 方式（A・B・C）と、作るもの・見込み
-- App Runtime のユースケースとして説明できるか（Streamlit だけのデモなど、外れるものは載せるか聞く）
+- App Runtime のユースケースとして説明できるか（Streamlit だけ・SQL だけのデモは、新規には載せない。
+  `CONTRIBUTING.md` の「1. ユースケースを選ぶ」）
+- 足りない Must（撤去の手順、最小権限のロール、README の前提条件・費用・制限、作成者の行など）の一覧と、作るか
 - 名前を変えるか（架空の社名が実在の会社とぶつかるなら変える。`web_search` で確かめる）
 
 元のデモが社員のみのリポジトリなら、公開してよいかの判断はユーザーに委ねる。
@@ -70,7 +75,11 @@ Step 4 へ進んでよい。
 - 元の README は `LIVE_SETUP.md`、元の `docs/` は `guide/` に移す（Pages の `docs/` と衝突するため）
 - `LICENSE`（元のライセンス。無ければ Apache 2.0）、元にあれば `LEGAL.md`
 - `.gitignore` に `node_modules/`、`.venv/`、`sample-data/.work/`、`.env*`
-- 秘密情報（接続情報・トークン・アカウント名）は持ち込まない
+- 秘密情報（接続情報・トークン・アカウント名）は持ち込まない。ローカル実行の接続先がコードの既定値に
+  書かれていたら、環境変数で必ず渡す形に直す
+- 顧客との打ち合わせ用のデモなら、顧客を思わせる名前（リポジトリ名・DB 名・ファイル名）と顧客向けの資料を外し、
+  元のリポジトリにはリンクしない
+- `sql/cleanup.sql`（セットアップで作ったものを全部消す）と、合成データの説明（`data/README.md`）が無ければ作る
 
 GitHub のリポジトリはまだ作らない（Step 6）。
 
@@ -86,8 +95,14 @@ GitHub のリポジトリはまだ作らない（Step 6）。
 3. **スクリーンショット**: `tools/capture-screenshots.mjs` で 1440×900 の JPEG を `docs/images/` に。
    撮ったら全部 read で開いて見る
 4. **説明ページ**（`docs/index.html`）: `assets/pack-page.html` を雛形にする。`{{OWNER}}` などの差し込み欄を
-   埋める。必ず入れる言葉（`CONTRIBUTING.md` の「2. 公開してよいか」）を入れる
-5. **README**: `assets/README.template.md` を雛形にする。**README の手順だけで手元で動く**ようにする
+   埋める。必ず入れる言葉（`CONTRIBUTING.md` の「3. 説明ページ」）を入れる
+5. **README**: `assets/README.template.md` を雛形にし、構成は `TEMPLATE.md` の「README の構成」に合わせる。
+   **README の手順だけで手元で動く**ようにする。前提条件・作られるオブジェクト・最小権限・費用と所要時間・
+   既知の制限・撤去・CoCo のプロンプト・作成者の行（`CONTRIBUTING.md` の「9. README と BUILD-GUIDE」）を入れる。
+   作成者の行は説明ページのフッターと同じにする
+6. **数字の確かめ**: 説明ページに書く数字は、データから数えるスクリプト（例 `scripts/facts.mjs`）で出す。
+   できることは約束でなく可能性として、合成データでの結果は「このサンプルデータでは」と限定して書く
+7. **BUILD-GUIDE**（Should）: 作るなら `TEMPLATE.md` の「BUILD-GUIDE の構成」。作らないなら、理由を PR か commit に書く
 
 **全画面でエラーがゼロになったら、見た目を作り込む前に一度見せる**（URL とスクリーンショット 2〜3 枚）。
 時間がかかりそうなら、説明ページとカタログを先に出してよい（`demoUrl` を省けば Try it は出ない）。
@@ -103,7 +118,7 @@ node <カタログ>/scripts/check-privacy.mjs <repo>
 1. NG（パスワード・トークン・鍵）は消す
 2. WARN（会社らしい名前・人名らしいもの・メール・電話番号・社内の URL）は 1 つずつ判断する。
    架空の名前は `web_search` で実在とぶつからないか調べる。問題なしとしたものは `--allow` に足して検査し直す
-3. **残りをユーザーに 1 つずつ聞く**（`CONTRIBUTING.md` の「2. 公開してよいか」）。
+3. **残りをユーザーに 1 つずつ聞く**（`CONTRIBUTING.md` の「5. 公開してよいか」）。
    実在の顧客名・実データが見つかったら、ここで止める
 
 ## Step 5 — ローカルで起動して確かめる
@@ -127,12 +142,15 @@ node <カタログ>/scripts/check-pack.mjs <id> --page=http://localhost:4390/<re
 cd <カタログ> && git status --short      # 自分のものでない変更があれば触らない
 git switch main && git pull --rebase    # push の権限が無ければ fork して pack/<id> ブランチ
 node scripts/card-images.mjs <repo>/docs/images <id> <画像名1> <画像名2> ...
-# packs.json の末尾に 1 件追記（CONTRIBUTING.md の「5. カタログの項目」）
+# packs.json の末尾に 1 件追記（CONTRIBUTING.md の「10. カタログの項目」）
 node scripts/check-catalog.mjs --online
 python3 -m http.server 4391             # run_in_background で。http://localhost:4391/?pack=<id>
 ```
 
 カードと詳細のスクリーンショットを撮り、ユーザーに見せる。NG があれば直して、ここをやり直す。
+
+最後に `CONTRIBUTING.md` の「12. 提出前のチェック」を 1 つずつ確かめる。Live 版をセットアップから動かして撤去する項目は、
+アカウントに書き込むので、どのアカウントで行うかを先にユーザーに聞く。行わなかったら、そう報告と PR に書く。
 
 ## Step 6 — 公開する（止まる）
 
@@ -142,7 +160,8 @@ python3 -m http.server 4391             # run_in_background で。http://localho
 2. GitHub Pages を `main` / `/docs` で有効にし、ビルドが終わるのを待つ
 3. 本番の URL で `check-pack.mjs`・`smoke.mjs`・`deeplink.mjs` を回す
 4. カタログに出す。変わったファイルが `packs.json` とそのパックの画像だけかを確かめ、確認の一覧
-   （`.github/pull_request_template.md` の項目）と検査の結果を見せてから、`main` に push（権限が無ければ PR）
+   （`.github/pull_request_template.md` の項目）と検査の結果、満たしていない Should とその理由を見せてから、`main` に push
+   （権限が無ければ PR）。commit メッセージにも WARN の理由と満たしていない Should を書く
 
 ## Step 7 — 本番で確かめて報告する
 
@@ -182,7 +201,8 @@ python3 -m http.server 4391             # run_in_background で。http://localho
 | `scripts/serve-pages.mjs` | `docs/` を GitHub Pages と同じように配る（404 の扱いも同じ） |
 | `scripts/write-404.mjs` | `docs/404.html` を作る（`--app` でサンプル版そのもの） |
 
-カタログのリポジトリ側: `CONTRIBUTING.md`（決まり）、`.github/pull_request_template.md`（確認の一覧）、
+カタログのリポジトリ側: `CONTRIBUTING.md`（決まり）、`TEMPLATE.md`（リポジトリの形と構成）、
+`.github/pull_request_template.md`（確認の一覧）、`.github/workflows/`（PR ごとと毎週の検査）、
 `scripts/{check-catalog,check-pack,check-privacy,card-images}.mjs`（検査と画像づくり）。
 
 ## つまずいたとき

@@ -54,7 +54,7 @@ GitHub Pages は最大 10 分ほど古い内容を返すことがある。`?v=<�
 cd <カタログ>
 git status --short                                   # 自分のものでない変更があれば触らない
 node scripts/card-images.mjs <repo>/docs/images <id> <画像名1> <画像名2> ...
-# packs.json の末尾に 1 件追記する（CONTRIBUTING.md の「5. カタログの項目」）
+# packs.json の末尾に 1 件追記する（CONTRIBUTING.md の「10. カタログの項目」）
 node scripts/check-catalog.mjs --online
 node scripts/check-pack.mjs <id> --deep=/<repo>/try/<奥の画面>/
 git status --short                                   # packs.json と assets/packs/<id>-*.jpg だけであること
