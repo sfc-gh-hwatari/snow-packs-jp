@@ -569,5 +569,77 @@
     "repoUrl": "https://github.com/sfc-gh-hwatari/sfguide-invoice-check",
     "author": "Hiroki Watari",
     "updated": "2026-12"
+  },
+  {
+    "id": "cost-gauge",
+    "title": "コスト計器盤：クレジットの異常と打ち手",
+    "summary": "Snowflake のクレジットを毎日見張り、ML Functions でいつもと違う増え方を見つけて、原因と打ち手まで示す FinOps アプリの例です。設定の変更や新しい処理による異常の分解、見込みの削減量つきの打ち手、部門ごとの着地予測と AI の月次レポートを、架空のアカウントで試せます。",
+    "industry": "業種共通",
+    "function": "コスト管理（FinOps）",
+    "outcome": "govern",
+    "features": [
+      "ML Functions",
+      "Cortex AI Functions",
+      "Account Usage",
+      "App Runtime"
+    ],
+    "featuresNote": "サンプル版はブラウザだけで動きます（データは架空、異常の判定・着地予測・AI の文面は Live 版で一度生成した結果を記録したサンプル）。Snowflake 上で動く Live 版の SQL とアプリ（App Runtime）も、同じリポジトリにあります。",
+    "tags": [
+      "FinOps",
+      "コスト管理",
+      "クレジット",
+      "異常検知",
+      "着地予測",
+      "予算管理",
+      "部門配賦",
+      "ウェアハウス",
+      "打ち手",
+      "月次レポート",
+      "ANOMALY_DETECTION",
+      "FORECAST",
+      "AI_COMPLETE",
+      "ACCOUNT_USAGE",
+      "QUERY_ATTRIBUTION_HISTORY",
+      "ML Functions",
+      "Cortex AI Functions",
+      "App Runtime",
+      "Next.js"
+    ],
+    "setup": "local",
+    "images": [
+      {
+        "src": "assets/packs/cost-gauge-1.jpg",
+        "alt": "概況：12 月のクレジット 2,348（前月の同じ日数から +69%）、月末の着地予測 4,987 と予算 3,900、未対応・調査中の異常 3 件、削減の見込み 月 1,498 クレジット（架空データ）"
+      },
+      {
+        "src": "assets/packs/cost-gauge-2.jpg",
+        "alt": "異常の詳細：MKT_WH を 11/18 に XLARGE へ変えた後、13 日間で予想より 358 クレジット多い。ANOMALY_DETECTION の予想の範囲と設定の変更の印"
+      },
+      {
+        "src": "assets/packs/cost-gauge-3.jpg",
+        "alt": "AI の説明：集計した事実から原因・影響・打ち手を AI_COMPLETE が書く（【サンプル】と表示）。原因の分解で mkt:campaign_attribution が 1 日 3.6 から 15.2 クレジット"
+      },
+      {
+        "src": "assets/packs/cost-gauge-4.jpg",
+        "alt": "打ち手：サイズを SMALL に戻す（月 691）・dbt の毎時の全件作り直しを増分に戻す（642）・自動停止を 60 秒に（165）を、根拠とコピーする SQL つきで承認する"
+      },
+      {
+        "src": "assets/packs/cost-gauge-5.jpg",
+        "alt": "部門と予算：FORECAST の着地予測で、データ基盤 1,853・財務 904・マーケティング 896 が予算を超える見込み。部門の今月の累計と予測の範囲"
+      },
+      {
+        "src": "assets/packs/cost-gauge-6.jpg",
+        "alt": "ウェアハウスの詳細：BI_WH はクレジット 300 のうちアイドル 106（35%）。曜日 × 時間のヒートマップと、アイドルとクエリに割り当てたクレジット"
+      },
+      {
+        "src": "assets/packs/cost-gauge-7.jpg",
+        "alt": "月次レポート：経営企画・財務に向けた AI の報告（【サンプル】と表示）と、もとにした数字（部門ごとの予算・実績・着地予測、異常 3 件）"
+      }
+    ],
+    "pagesUrl": "https://sfc-gh-hwatari.github.io/sfguide-cost-gauge/",
+    "demoUrl": "https://sfc-gh-hwatari.github.io/sfguide-cost-gauge/try/",
+    "repoUrl": "https://github.com/sfc-gh-hwatari/sfguide-cost-gauge",
+    "author": "Hiroki Watari",
+    "updated": "2026-12"
   }
 ]
