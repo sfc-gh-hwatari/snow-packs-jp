@@ -496,5 +496,78 @@
     "repoUrl": "https://github.com/sfc-gh-hwatari/sfguide-support-desk",
     "author": "Hiroki Watari",
     "updated": "2026-12"
+  },
+  {
+    "id": "invoice-check",
+    "title": "請求書チェック：請求書と契約書を読み取り、発注と照合",
+    "summary": "届いた請求書と契約書の PDF を Cortex AI Functions で仕分けて読み取り、発注・検収・取引先マスタ・契約と照合して例外だけを人が見る App Runtime のアプリの例です。二重請求や振込先の変更、税率の誤り、解約予告の期限を、読み取った位置と根拠つきで試せます。",
+    "industry": "業種共通",
+    "function": "経理・支払",
+    "outcome": "efficiency",
+    "features": [
+      "Cortex AI Functions",
+      "Snowflake Scripting",
+      "ディレクトリテーブル",
+      "App Runtime"
+    ],
+    "featuresNote": "サンプル版はブラウザだけで動きます（架空の書類 39 通と契約書 10 件。読み取り・照合の結果と下書きは Live 版で一度実行した結果を記録したサンプル）。Snowflake 上で動く Live 版の SQL とアプリは、パックのリポジトリにあります。",
+    "tags": [
+      "経理",
+      "買掛金",
+      "請求書",
+      "契約書",
+      "インボイス制度",
+      "適格請求書",
+      "登録番号",
+      "3-way 照合",
+      "二重請求",
+      "振込先の変更",
+      "軽減税率",
+      "仕訳",
+      "支払予定",
+      "自動更新",
+      "OCR",
+      "Accounts Payable",
+      "AI_EXTRACT",
+      "AI_CLASSIFY",
+      "AI_COMPLETE",
+      "App Runtime"
+    ],
+    "setup": "local",
+    "images": [
+      {
+        "src": "assets/packs/invoice-check-1.jpg",
+        "alt": "請求書：かさね梱包資材 KS-26110097（¥481,800・要確認）。書類の画像に読み取り位置の枠、契約単価 1,200 円に対して請求 1,250 円（影響額 ¥10,000）の指摘と、【サンプル】の確認メールの下書き"
+      },
+      {
+        "src": "assets/packs/invoice-check-2.jpg",
+        "alt": "受領一覧：書類 39 件（請求書 37・対象外 2）。照合OK 16 件・要確認 4 件・支払保留 2 件・検収待ち 1 件・承認済 14 件と、照合の結果つきの一覧"
+      },
+      {
+        "src": "assets/packs/invoice-check-3.jpg",
+        "alt": "例外：指摘のある請求書 7 件（8 種類）。支払保留 2 件 ¥1,124,750。振込先・二重請求・単価（契約）のカードに、照合先と請求書の値と次の対応"
+      },
+      {
+        "src": "assets/packs/invoice-check-4.jpg",
+        "alt": "請求書：穂波パーツ工業 HP-11-0874（¥451,550・支払保留）。振込先がマスタのサンプル銀行 港町支店と違う指摘と、【サンプル】の電話で確認するときのメモ"
+      },
+      {
+        "src": "assets/packs/invoice-check-5.jpg",
+        "alt": "契約書：自動更新 8 件、予告期限まで 60 日以内 3 件、予告期限を過ぎた 1 件。これから 180 日のタイムラインに解約予告の期限・自動更新・期間満了・価格改定"
+      },
+      {
+        "src": "assets/packs/invoice-check-6.jpg",
+        "alt": "契約の詳細：クラウドサービス利用契約書。解約予告の期限 2026/12/28（あと 18 日）、次の更新日 2027/3/1、読み取った条項と契約書の上の読み取り位置"
+      },
+      {
+        "src": "assets/packs/invoice-check-7.jpg",
+        "alt": "支払予定：請求の合計 1,314 万円、承認済 474 万円、承認待ち 519 万円、止めている 321 万円。12/25 と 1/10 の支払日ごとの積み上げ棒グラフと内訳"
+      }
+    ],
+    "pagesUrl": "https://sfc-gh-hwatari.github.io/sfguide-invoice-check/",
+    "demoUrl": "https://sfc-gh-hwatari.github.io/sfguide-invoice-check/try/",
+    "repoUrl": "https://github.com/sfc-gh-hwatari/sfguide-invoice-check",
+    "author": "Hiroki Watari",
+    "updated": "2026-12"
   }
 ]
