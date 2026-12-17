@@ -282,17 +282,18 @@
   {
     "id": "access-explorer",
     "title": "Access Explorer：ロールと権限を経路で見る",
-    "summary": "Snowflake のロール・ユーザー・権限をグラフにして、「この人は何を使えるか」と「これは誰が使えるか」を、ロールの継承の経路つきで調べる App Runtime のアプリの例です。DB・オブジェクトに加え、Cortex AI 関数や LLM を使える条件がそろっているかも判定します。",
+    "summary": "Snowflake のロール・ユーザー・権限をグラフにして、「この人は何を使えるか」と「これは誰が使えるか」を経路つきで調べる App Runtime のアプリの例です。「AI に聞く」では AI_COMPLETE が質問を解釈し、答えの人数と経路は判定ロジックで計算します。",
     "industry": "業種共通",
     "function": "セキュリティ・ガバナンス",
     "outcome": "govern",
     "features": [
       "App Runtime",
+      "Cortex AI Functions",
       "Account Usage",
       "アクセス制御（RBAC）",
       "SNOWFLAKE データベースロール"
     ],
-    "featuresNote": "サンプル版はブラウザだけで動きます（38 ロール・153 人の架空のアカウント。元の API と判定ロジックをブラウザ内で実行）。Snowflake 上で動く Live 版と、合成データで試すための SQL は、パックのリポジトリにあります。",
+    "featuresNote": "サンプル版はブラウザだけで動きます（38 ロール・153 人の架空のアカウント。元の API と判定ロジックをブラウザ内で実行し、「AI に聞く」の質問の解釈はルールによるサンプル応答）。Snowflake 上で動く Live 版と、合成データで試すための SQL は、パックのリポジトリにあります。",
     "tags": [
       "権限",
       "ロール",
@@ -311,7 +312,8 @@
       "Cortex AI 関数",
       "LLM",
       "access control",
-      "privileges",
+      "AI_COMPLETE",
+      "AI に聞く",
       "App Runtime"
     ],
     "setup": "local",
@@ -322,19 +324,19 @@
       },
       {
         "src": "assets/packs/access-explorer-2.jpg",
-        "alt": "ユーザーの AI 機能・LLM：MIKU.HAYASHI は Cortex AI 関数を全 26 関数、LLM を 6 / 8 モデル利用でき、DATA_SCIENTIST 経由の経路を表示"
+        "alt": "AI に聞く：「REVENUE_MONTHLY を読めるのは誰？」に、34 人が使えて直接付与は 6 ロールと答え、経路つきで 8 人を一覧（サンプル応答であることを明示）"
       },
       {
         "src": "assets/packs/access-explorer-3.jpg",
-        "alt": "リソース → 使える人：ビュー FINANCE_DB.REPORTING.REVENUE_MONTHLY を 34 人が読め、外部委託の CONTRACTOR から DB ロール FINANCE_RO を経由する経路も見える"
+        "alt": "ユーザーの AI 機能・LLM：MIKU.HAYASHI は Cortex AI 関数を全 26 関数、LLM を 6 / 8 モデル利用でき、DATA_SCIENTIST 経由の経路を表示"
       },
       {
         "src": "assets/packs/access-explorer-4.jpg",
-        "alt": "ロールの詳細：DATA_SCIENTIST を 11 人が継承を含めて持ち、直接の権限 17 件・子ロール 7 を周辺グラフとパネルで表示"
+        "alt": "リソース → 使える人：ビュー FINANCE_DB.REPORTING.REVENUE_MONTHLY を 34 人が読め、外部委託の CONTRACTOR から DB ロール FINANCE_RO を経由する経路も見える"
       },
       {
         "src": "assets/packs/access-explorer-5.jpg",
-        "alt": "ユーザー → 使えるもの：MIKU.HAYASHI は 7 ロールを経由して 3 DB・17 オブジェクトに権限があり、DB ごとに利用可の数を表示"
+        "alt": "ロールの詳細：DATA_SCIENTIST を 11 人が継承を含めて持ち、直接の権限 17 件・子ロール 7 を周辺グラフとパネルで表示"
       },
       {
         "src": "assets/packs/access-explorer-6.jpg",
