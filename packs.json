@@ -352,5 +352,149 @@
     "repoUrl": "https://github.com/sfc-gh-hwatari/sfguide-access-explorer",
     "author": "Keita Shimada",
     "updated": "2026-12"
+  },
+  {
+    "id": "fpa-review",
+    "title": "予実レビュー：差異の要因と着地見込み",
+    "summary": "予算・実績・前年を同じ定義で並べ、営業利益の差異を 9 つの要因に分け、ML Functions の予測と部門の見込みで通期の着地を出す経営企画向けの App Runtime アプリの例です。差異のコメントと月次レポートは AI_COMPLETE が計算済みの数字だけで下書きします。",
+    "industry": "業種共通",
+    "function": "経営企画・予実管理",
+    "outcome": "analyze",
+    "features": [
+      "App Runtime",
+      "ML Functions",
+      "Cortex AI Functions",
+      "Snowflake Scripting"
+    ],
+    "featuresNote": "サンプル版はブラウザだけで動きます（架空の家庭用品メーカーの 44 か月の損益。API の応答は Live 版で記録したもので、AI のコメントと月次レポートは Live 版で一度生成した出力を「【サンプル】」付きで表示）。Snowflake 上で動く Live 版の SQL とアプリは、パックのリポジトリにあります。",
+    "tags": [
+      "予実管理",
+      "予算実績差異",
+      "差異分析",
+      "経営企画",
+      "FP&A",
+      "月次決算",
+      "着地見込み",
+      "管理会計",
+      "経営会議",
+      "ウォーターフォール",
+      "承認ワークフロー",
+      "予測",
+      "variance analysis",
+      "forecast",
+      "FORECAST",
+      "ML Functions",
+      "AI_COMPLETE",
+      "Snowflake Scripting",
+      "App Runtime"
+    ],
+    "setup": "local",
+    "images": [
+      {
+        "src": "assets/packs/fpa-review-1.jpg",
+        "alt": "差異ブリッジ：営業利益の予算 1,970.3 百万円から実績 1,808.5 百万円まで（△161.8）を 9 つの要因で積み上げ、いちばん大きい原価率 △234.9 の内訳は材料費 △203.5"
+      },
+      {
+        "src": "assets/packs/fpa-review-2.jpg",
+        "alt": "サマリ：4〜11月累計の売上高 20,129.8 百万円・営業利益 1,808.5 百万円（予算比 △161.8、△8.2%）と、差異の大きい科目×部門の上位 5（売上高 × 営業本部（家庭用品）△141.5 など）"
+      },
+      {
+        "src": "assets/packs/fpa-review-3.jpg",
+        "alt": "科目×部門：12 科目 × 7 部門の差異のヒートマップ。材料費 × 製造部 △127.8、売上高 × 海外事業部 +106.5、広告宣伝費 × マーケティング部 △71.6"
+      },
+      {
+        "src": "assets/packs/fpa-review-4.jpg",
+        "alt": "科目の詳細（売上高）：新シリーズ（詰め替え容器）が予算 254.8 百万円に対し 41.2 百万円（260 → 42 千個）と、【サンプル】付きの AI_COMPLETE のコメント"
+      },
+      {
+        "src": "assets/packs/fpa-review-5.jpg",
+        "alt": "着地見込み：通期の営業利益の着地 2,986.4 百万円（予算比 △307.5、予測の幅 2,662.2〜3,304.5）と、ML Functions の予測を含む月次の推移"
+      },
+      {
+        "src": "assets/packs/fpa-review-6.jpg",
+        "alt": "部門の見込み：営業本部（家庭用品）の売上の見込み S01 を承認し、通期の営業利益の着地が 3,343.6 百万円（予算比 +49.6）に変わったボード"
+      },
+      {
+        "src": "assets/packs/fpa-review-7.jpg",
+        "alt": "月次レポート：【サンプル】付きの 2026年11月の経営会議向けコメントの下書き（概況・主な差異・着地見込み）と、元にした数字の表"
+      }
+    ],
+    "pagesUrl": "https://sfc-gh-hwatari.github.io/sfguide-fpa-review/",
+    "demoUrl": "https://sfc-gh-hwatari.github.io/sfguide-fpa-review/try/",
+    "repoUrl": "https://github.com/sfc-gh-hwatari/sfguide-fpa-review",
+    "author": "Hiroki Watari",
+    "updated": "2026-12"
+  },
+  {
+    "id": "support-desk",
+    "title": "サポートデスク：問い合わせの仕分けと回答案、お客様の声",
+    "summary": "お客様相談室に届く問い合わせを Cortex AI Functions で仕分けて個人情報を伏せ、Cortex Search で探した記事を根拠に回答案を作る App Runtime のアプリの例です。安全の疑いを先頭にした受信箱、急に増えている声、記事で答えきれない話題を試せます。",
+    "industry": "業種共通",
+    "function": "カスタマーサポート",
+    "outcome": "efficiency",
+    "features": [
+      "Cortex AI Functions",
+      "Cortex Search",
+      "App Runtime"
+    ],
+    "featuresNote": "サンプル版はブラウザだけで動きます（架空の問い合わせ 2,405 件と記事 70 本。AI の出力と検索結果は Live 版で一度生成した結果を記録したサンプル）。Snowflake 上で動く Live 版の SQL とアプリは、パックのリポジトリにあります。",
+    "tags": [
+      "カスタマーサポート",
+      "お客様相談室",
+      "問い合わせ対応",
+      "VoC",
+      "お客様の声",
+      "FAQ",
+      "ナレッジ",
+      "回答案",
+      "SLA",
+      "CSAT",
+      "クレーム",
+      "個人情報のマスキング",
+      "RAG",
+      "AI_CLASSIFY",
+      "AI_SENTIMENT",
+      "AI_FILTER",
+      "AI_REDACT",
+      "AI_AGG",
+      "Cortex Search",
+      "App Runtime"
+    ],
+    "setup": "local",
+    "images": [
+      {
+        "src": "assets/packs/support-desk-1.jpg",
+        "alt": "受信箱：新規 20 件・対応中 27 件・保留 26 件。安全の疑いがある 5 件（蒸気が漏れて怖い・コンセントが熱い など）が先頭に並び、SLA の残り時間と AI の要約が出る"
+      },
+      {
+        "src": "assets/packs/support-desk-2.jpg",
+        "alt": "問い合わせ：SD-12396「蒸気が漏れて怖い」の伏せ字のやりとり、AI の要約と抽出、方針「お詫びと安全確認」・根拠 KB-027 の回答案と送る前に確かめること 3 つ（サンプル）"
+      },
+      {
+        "src": "assets/packs/support-desk-3.jpg",
+        "alt": "お客様の声：直近 7 日 164 件。種類別の週ごとの件数と否定的な声の割合、いま増えている声で SRMD-CL7 の不具合・故障が +3.9（直近 7 日 66 件、平常 15.8 件）"
+      },
+      {
+        "src": "assets/packs/support-desk-4.jpg",
+        "alt": "ナレッジのすき間：1,144 件のうち 219 件（19.1%）が記事で答えきれない。G-01「ファームウェア3.2更新後にWi-Fi接続が切れる」69 件の FAQ の下書きと、見直したい記事"
+      },
+      {
+        "src": "assets/packs/support-desk-5.jpg",
+        "alt": "クレームの芽：7 日のうちに 3 回以上、否定的な声が 2 回以上のお客様 9 人。7 日で 5 回問い合わせたお客様の経緯を、感情と気持ちつきで時系列に表示"
+      },
+      {
+        "src": "assets/packs/support-desk-6.jpg",
+        "alt": "ナレッジ検索：「定期便を解約したい」で Cortex Search が KB-056 定期便を解約する（関連度 0.63）を 1 位に、ほか 4 件を本文の一部つきで表示"
+      },
+      {
+        "src": "assets/packs/support-desk-7.jpg",
+        "alt": "運用：対応待ち 47 件、初回応答の期限超過 10 件、初回応答の中央値 4.3 時間、SLA 超過率 12.9%、CSAT 3.42。週ごとの推移とチャネル別・種類別の表"
+      }
+    ],
+    "pagesUrl": "https://sfc-gh-hwatari.github.io/sfguide-support-desk/",
+    "demoUrl": "https://sfc-gh-hwatari.github.io/sfguide-support-desk/try/",
+    "repoUrl": "https://github.com/sfc-gh-hwatari/sfguide-support-desk",
+    "author": "Hiroki Watari",
+    "updated": "2026-12"
   }
 ]
